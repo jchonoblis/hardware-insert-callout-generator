@@ -5,7 +5,13 @@
 // v1.7.7: nut INSTALL line prints "SHANK <code>" (word CODE removed).
 // Rule: every value printed in a note comes straight from a CSV row; nothing is computed into the note.
 
-export const APP_VERSION = "1.9.0";
+export const APP_VERSION = "1.10.0";
+// v1.10.0: helical inserts switch from MS122xxx/MS124xxx tanged to NAS1130 free-running tangless CRES (CAGE 80205)
+// wherever NAS1130 has a PN (KATO cross-reference table, S-KATO-XREF-PDF). Tangless notes drop BREAK TANG and print the
+// NAS1130 PN with no UNCOATED (a base NAS1130 PN with no D/P letter is plain CRES). NAS1130 has no PN for 1/2-20 (all
+// lengths), 5/16-24 3D or 3/8-24 2.5D/3D, so those rows stay MS tanged with BREAK TANG, PN ... UNCOATED and a notice.
+// Hole prep is unchanged: tangless inserts use the same NASM33537 STI holes (S-KATO-TANGLESS). Legacy MS21208 PN mode
+// no longer applies to inserts. Commercial reference is KATO 2TNx, with Heli-Coil T1185/T1191 as an alternate (S-HC600).
 // v1.9.0: adds 3/8-24 and 1/2-20 helical inserts (MS124658-MS124818, MS124660-MS124820; NASM33537 Table IV, Heli-Coil Table V)
 // 5/16-24 inserts and clinch nuts; 5/16-18 removed from the app (its verified insert and stud rows are kept as spec record),
 // and clinch nuts: mil CRES M45938/1-23C/-24C (3/8-24) and -25C/-26C (1/2-20) per MIL-N-45938/1B, plus commercial-only
@@ -241,6 +247,8 @@ export function compute(state, data) {
 }
 
 function pnFor(row, s) {
+  // v1.10.0: inserts have no legacy PN mode (MS21208 removed); the note always uses note_pn / note_cage.
+  if (s.type === 'insert') return { pn: row.note_pn, cage: row.note_cage };
   if (s.pnmode === 'legacy') return { pn: row.legacy_pn || row.note_pn, cage: row.legacy_cage || row.note_cage };
   return { pn: row.note_pn, cage: row.note_cage };
 }
@@ -262,16 +270,22 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
   const tip = r => num(r[depthCol]) + drillDecimal(r[drillCol]) / 2 / Math.tan(59 * Math.PI / 180);
   const need = r => s.hole === 'thru' ? num(r.min_flange_thk_thru_hole_csk) : tip(r);
   const fits = r => validT && (s.hole === 'thru' ? T >= need(r) : need(r) < T);
-  out.choices = rows.map(r => ({ value: r.length_dia_mult, label: `${num(r.length_dia_mult)}D  (${dec(r.nominal_length_Ln)} in)`, fits: fits(r) }));
+  const tanged = r => r.insert_type === 'tanged';
+  const hasTL = rows.some(r => !tanged(r));
+  out.choices = rows.map(r => ({ value: r.length_dia_mult, label: `${num(r.length_dia_mult)}D  (${dec(r.nominal_length_Ln)} in)${tanged(r) && hasTL ? ' - tanged' : ''}`, fits: fits(r) }));
   const fitting = rows.filter(fits);
+  // v1.10.0: auto length takes the longest fitting tangless (NAS1130) row; tanged MS rows are auto-picked only when
+  // the thread has no tangless row at all (1/2-20).
+  const fitTL = fitting.filter(r => !tanged(r));
+  const autoPick = (hasTL ? fitTL[fitTL.length - 1] : fitting[fitting.length - 1]) || null;
   let row;
   if (s.len === 'auto') {
-    row = fitting.length ? fitting[fitting.length - 1] : rows[0];
+    row = autoPick || rows[0];
   } else {
     row = rows.find(r => r.length_dia_mult === s.len) || rows[0];
   }
   out.row = row;
-  out.autoLen = fitting.length ? fitting[fitting.length - 1].length_dia_mult : null;
+  out.autoLen = autoPick ? autoPick.length_dia_mult : null;
 
   if (validT && !fitting.length) {
     const r0 = rows[0];
@@ -287,7 +301,7 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
       actions: acts,
     });
   } else if (validT && !fits(row)) {
-    const best = fitting[fitting.length - 1];
+    const best = autoPick;
     out.warnings.push({
       text: s.hole === 'thru'
         ? `${num(row.length_dia_mult)}D insert needs ${dec(row.min_flange_thk_thru_hole_csk)} in minimum thickness for a thru hole; material is ${fmtThk(T)} in.`
@@ -312,8 +326,19 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
   } else {
     out.prep.push(`${q}DRILL ${drill} THRU`, csk, `TAP ${row.tap} THRU`);
   }
-  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} THREADED INSERT`, 'BREAK TANG', `PN: ${pn} UNCOATED`, `CAGE: ${cage}`, sideWord);
-  out.commercial = { pn: row.commercial_pem_pn, basis: row.commercial_pem_basis, hidden: false, brand: 'Heli-Coil' };
+  // v1.10.0: NAS1130 tangless rows print the PN as listed (no UNCOATED, no BREAK TANG). Tanged MS fallback rows keep both.
+  const isTanged = tanged(row);
+  const suffix = isTanged ? ' UNCOATED' : '';
+  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} THREADED INSERT`, ...(isTanged ? ['BREAK TANG'] : []), `PN: ${pn}${suffix}`, `CAGE: ${cage}`, sideWord);
+  out.commercial = { pn: row.commercial_pem_pn, alt: row.commercial_alt_pn || null, basis: row.commercial_pem_basis, hidden: false, brand: row.commercial_brand || 'Heli-Coil' };
+  out.insertType = isTanged ? 'tanged' : 'tangless';
+  if (isTanged) {
+    // Gap notice (info, not a compliance warning) with a one-click move to the longest tangless length that fits.
+    const bestTL = [...rows].reverse().find(r => !tanged(r) && (!validT || fits(r)));
+    const kato = s.thread === '1/2-20' && num(row.length_dia_mult) <= 2 ? ' KATO makes a commercial-only tangless 2TNF-8C-0500/0750/1000 (not NAS1130).' : '';
+    out.info.push(`No NAS1130 tangless PN exists for ${s.thread} ${num(row.length_dia_mult)}D. Using MS tanged insert ${row.note_pn}; the tang must be broken off and removed, which needs extra blind-hole space. Tanged vs tangless selection is a design-activity decision (NASM8846 6.3.1).${kato}`);
+    if (bestTL) out.infoActions = [{ label: `Use ${num(bestTL.length_dia_mult)}D tangless (${bestTL.note_pn})`, patch: { len: bestTL.length_dia_mult } }];
+  }
   if (s.hole === 'blind' && validT) out.info.push(`MIN DEPTH is to full drill diameter. The 118\u00b0 point reaches about ${dec(tip(row).toFixed(3))} in, leaving about ${dec(Math.max(0, T - tip(row)).toFixed(3))} in of material below the point at minimum depth.`);
   const tg = threadGeom(s.thread, data);
   out.geom = {
@@ -323,8 +348,9 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
     cskLabel: `${SYM.dia}${dec(row.csink_dia_min)}-${dec(row.csink_dia_max)} X ${row.csink_angle.match(/^\s*[\d.]+/)?.[0] || '120'}${SYM.deg}`, side: s.side, tpi: tg.tpi,
   };
   out.details = [
-    ['Current PN / CAGE', `${row.note_pn} / ${row.note_cage}`],
-    ['Legacy PN / CAGE', `${row.legacy_pn} / ${row.legacy_cage}`],
+    ['PN / CAGE', `${row.note_pn} / ${row.note_cage}`],
+    ['Insert type', isTanged ? 'Tanged (MS); no NAS1130 PN for this size' : 'Tangless (NAS1130)'],
+    ...(isTanged ? [] : [['Replaces (tanged)', row.replaces_ms_pn]]),
     ['Insert nominal length Ln', `${dec(row.nominal_length_Ln)} (${num(row.length_dia_mult)}D)`],
     ['Tap minor dia (2B)', `${row.tap_minor_dia_min ? dec(row.tap_minor_dia_min) : 'n/a'} to ${dec(row.tap_minor_dia_max_2B)}`],
     ['Countersink', `${SYM.dia}${dec(row.csink_dia_min)}-${dec(row.csink_dia_max)}, ${angleText(row.csink_angle)} included angle (tolerance per title block)`],
@@ -333,6 +359,7 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
     ['Min thickness, thru hole (csk)', dec(row.min_flange_thk_thru_hole_csk)],
     ['Insert set-down with csk', row.insert_setdown_with_csk + ' in'],
     ['Drill, aluminum / steel', `${drillText(row.drill_aluminum)} / ${drillText(row.drill_steel)}`],
+    ['Tooling', isTanged ? 'Tanged install tool; tang break-off tool required.' : 'Tangless install/removal tools required (prewinder with drive pawl); no tang break-off tool.'],
   ];
 }
 

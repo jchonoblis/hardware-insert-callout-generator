@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { parseCSV, compute, threadList, threadTypes, pitchSwitch } from '../src/logic.js';
 const rd = f => parseCSV(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
-const data = { inserts: rd('hardware_ms21208.csv'), nuts: [...rd('hardware_m45938_1.csv'), ...rd('hardware_pem_sp.csv')], studs: [...rd('hardware_m63540_1.csv'), ...rd('hardware_pem_fh4.csv')], materials: rd('materials.csv'), stack: rd('hardware_stud_stack.csv'), studPerf: rd('pem_fh_performance.csv'), clinchDrills: rd('clinch_drills.csv'), threads: rd('threads.csv') };
+const data = { inserts: rd('hardware_nas1130.csv'), nuts: [...rd('hardware_m45938_1.csv'), ...rd('hardware_pem_sp.csv')], studs: [...rd('hardware_m63540_1.csv'), ...rd('hardware_pem_fh4.csv')], materials: rd('materials.csv'), stack: rd('hardware_stud_stack.csv'), studPerf: rd('pem_fh_performance.csv'), clinchDrills: rd('clinch_drills.csv'), threads: rd('threads.csv') };
 let fail = 0;
 // Golden notes were written against 6061-T6; the app default is 5052-H32 since v1.7.3, so pin 6061 unless a test sets material.
 const BASE = { material: '6061-T6' };
@@ -12,11 +12,11 @@ function check(name, state, expected, extra) {
   if (!ok) { fail++; console.log('FAIL', name, '\n' + o.noteText, '\n--- warnings:', o.warnings.map(w => w.text)); } else console.log('ok  ', name);
 }
 check('PRD insert example (10-32, 6061-T6, .700 blind, plug)', { thk: '0.700', hole: 'blind' },
-  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'BREAK TANG', 'PN: MS124695 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
+  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'PN: NAS1130-3-15', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
 check('insert A304 uses steel drill, legacy PN', { material: 'A304 (annealed)', pnmode: 'legacy', qty: '1', side: 'far', thk: '0.700', hole: 'blind' },
-  ['DRILL 13/64 (\u00d8.203) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'BREAK TANG', 'PN: MS21208F1-15 UNCOATED', 'CAGE: 96906', 'FAR SIDE']);
+  ['DRILL 13/64 (\u00d8.203) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'PN: NAS1130-3-15', 'CAGE: 80205', 'FAR SIDE']);
 check('insert 8-32 thru .500 -> 3D (H .520 > .5 so 2.5D)', { thread: '8-32', hole: 'thru', thk: '0.500' },
-  ['4X DRILL #17 (\u00d8.173) THRU', '<HOLE-SINK>\u00d8.200-.230 X 120\u00b0', 'TAP 8-32 STI THRU', 'INSTALL 8-32 X .410 THREADED INSERT', 'BREAK TANG', 'PN: MS122199 UNCOATED', 'CAGE: 80205', 'NEAR SIDE']);
+  ['4X DRILL #17 (\u00d8.173) THRU', '<HOLE-SINK>\u00d8.200-.230 X 120\u00b0', 'TAP 8-32 STI THRU', 'INSTALL 8-32 X .410 THREADED INSERT', 'PN: NAS1130-08-25', 'CAGE: 80205', 'NEAR SIDE']);
 check('nut 10-32 6061 .090 -> CRES 16C', { type: 'nut', thk: '0.090' },
   ['4X DRILL 1/4 (\u00d8.250) THRU', 'INSTALL 10-32 SHANK 2 SELF-CLINCHING NUT', 'PN: M45938/1-16C', 'CAGE: 80205', 'NEAR SIDE'], o => o.commercial.pn === 'CLSS-032-2' && !o.nonCompliant);
 check('nut 10-32 .125 -> 17C, far side', { type: 'nut', thk: '0.125', side: 'far', qty: '2' },
@@ -44,17 +44,17 @@ check('stud PRD example 10-32 .625 CRES near flush', { type: 'stud', thk: '0.090
 check('stud 1/4-20 thin sheet warning', { type: 'stud', thread: '1/4-20', thk: '0.050', side: 'far' },
   ['4X DRILL 1/4 (\u00d8.250) THRU', 'INSTALL 1/4-20 X .625 SELF-CLINCHING STUD', 'PN: M63540/1-45C', 'CAGE: 80205', 'FAR SIDE FLUSH'], o => o.nonCompliant);
 check('insert thin sheet: no length fits', { thk: '0.100', hole: 'blind' },
-  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.472 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD', 'INSTALL 10-32 X .190 THREADED INSERT', 'BREAK TANG', 'PN: MS124655 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => o.nonCompliant);
+  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.472 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD', 'INSTALL 10-32 X .190 THREADED INSERT', 'PN: NAS1130-3-10', 'CAGE: 80205', 'NEAR SIDE'], o => o.nonCompliant);
 check('countersink angle always included (ASME Y14.5 4.5.12), legacy csk params ignored', { csk: 'sw', cskAngle: 'false', qty: '1', thk: '0.700', hole: 'blind' },
-  ['DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'BREAK TANG', 'PN: MS124695 UNCOATED', 'CAGE: 80205', 'NEAR SIDE']);
+  ['DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'PN: NAS1130-3-15', 'CAGE: 80205', 'NEAR SIDE']);
 check('insert .625 blind: drill point rule drops to 1D', { thk: '0.625', hole: 'blind' },
-  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.472 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD', 'INSTALL 10-32 X .190 THREADED INSERT', 'BREAK TANG', 'PN: MS124655 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
+  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.472 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD', 'INSTALL 10-32 X .190 THREADED INSERT', 'PN: NAS1130-3-10', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
 check('insert .625 forced 1.5D warns with bottoming/thru actions', { thk: '0.625', len: '1.5', hole: 'blind' },
-  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'BREAK TANG', 'PN: MS124695 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => o.nonCompliant && o.warnings[0].actions.length === 3);
+  ['4X DRILL #7 (\u00d8.201) <HOLE-DEPTH>.568 MIN', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD', 'INSTALL 10-32 X .285 THREADED INSERT', 'PN: NAS1130-3-15', 'CAGE: 80205', 'NEAR SIDE'], o => o.nonCompliant && o.warnings[0].actions.length === 3);
 check('app default (10-32 insert, 6061-T6, .250 thru)', {},
-  ['4X DRILL #7 (\u00d8.201) THRU', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI THRU', 'INSTALL 10-32 X .190 THREADED INSERT', 'BREAK TANG', 'PN: MS124655 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.state.thk === '0.250' && o.state.hole === 'thru');
+  ['4X DRILL #7 (\u00d8.201) THRU', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI THRU', 'INSTALL 10-32 X .190 THREADED INSERT', 'PN: NAS1130-3-10', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.state.thk === '0.250' && o.state.hole === 'thru');
 check('A1008 insert uses steel drill column', { material: 'A1008 CS Type B' },
-  ['4X DRILL 13/64 (\u00d8.203) THRU', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI THRU', 'INSTALL 10-32 X .190 THREADED INSERT', 'BREAK TANG', 'PN: MS124655 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
+  ['4X DRILL 13/64 (\u00d8.203) THRU', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI THRU', 'INSTALL 10-32 X .190 THREADED INSERT', 'PN: NAS1130-3-10', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant);
 check('A1008 nut auto -> CRES at limit (carbon not allowed)', { type: 'nut', material: 'A1008 CS Type B', thk: '0.090' },
   ['4X DRILL 1/4 (\u00d8.250) THRU', 'INSTALL 10-32 SHANK 2 SELF-CLINCHING NUT', 'PN: M45938/1-16C', 'CAGE: 80205', 'NEAR SIDE'], o => o.hwmatChosen === 'cres' && !o.nonCompliant && o.info.some(t => t.includes('at the limit')));
 check('A1008 nut carbon requested -> ignored, CRES used', { type: 'nut', material: 'A1008 CS Type B', thk: '0.090', hwmat: 'carbon' },
@@ -127,7 +127,7 @@ import { round3, dec, cap3, holeSize, fmtThk } from '../src/logic.js';
 { const ok = threadList(data).join(',') === '4-40,6-32,8-32,10-32,1/4-20,5/16-24,3/8-24,1/2-20';
   if (!ok) { fail++; console.log('FAIL thread list from threads.csv', threadList(data)); } else console.log('ok   thread list from threads.csv includes 6-32'); }
 check('insert 6-32 6061 .250 thru', { thread: '6-32', thk: '0.250' },
-  ['4X DRILL #26 (\u00d8.147) THRU', '<HOLE-SINK>\u00d8.180-.210 X 120\u00b0', 'TAP 6-32 STI THRU', 'INSTALL 6-32 X .207 THREADED INSERT', 'BREAK TANG', 'PN: MS122118 UNCOATED', 'CAGE: 80205', 'NEAR SIDE']);
+  ['4X DRILL #26 (\u00d8.147) THRU', '<HOLE-SINK>\u00d8.180-.210 X 120\u00b0', 'TAP 6-32 STI THRU', 'INSTALL 6-32 X .207 THREADED INSERT', 'PN: NAS1130-06-15', 'CAGE: 80205', 'NEAR SIDE']);
 check('nut 6-32 5052 .063 -> M45938/1-9C', { type: 'nut', thread: '6-32', material: '5052-H32', thk: '0.063' },
   ['4X DRILL 3/16 (\u00d8.188) THRU', 'INSTALL 6-32 SHANK 2 SELF-CLINCHING NUT', 'PN: M45938/1-9C', 'CAGE: 80205', 'NEAR SIDE']);
 check('nut 6-32 A304 .063 -> SP-632-2', { type: 'nut', thread: '6-32', material: 'A304 (annealed)', thk: '0.063' },
@@ -138,14 +138,18 @@ check('stud 6-32 A304 .063 -> FH4-632-6', { type: 'stud', thread: '6-32', materi
   ['4X DRILL #28 (\u00d8.141) THRU', 'INSTALL 6-32 X .375 SELF-CLINCHING STUD', 'PN: FH4-632-6', 'CAGE: 46384', 'NEAR SIDE FLUSH']);
 // v1.9.0: 3/8-24 and 1/2-20 helical inserts (NASM33537 Table IV p9/p10, Heli-Coil Table V, KATO cross reference)
 const D = '\u00d8', S = '<HOLE-SINK>', H = '<HOLE-DEPTH>', DEG = '\u00b0';
-check('insert 3/8-24 6061 .500 thru -> 1D MS124658', { thread: '3/8-24', thk: '0.500' },
-  [`4X DRILL 25/64 (${D}.391) THRU`, `${S}${D}.420-.450 X 120${DEG}`, 'TAP 3/8-24 STI THRU', 'INSTALL 3/8-24 X .375 THREADED INSERT', 'BREAK TANG', 'PN: MS124658 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.commercial.pn === '1191-6CN375');
-check('insert 3/8-24 1.500 blind plug -> 3D MS124818', { thread: '3/8-24', thk: '1.500', hole: 'blind', qty: '2' },
-  [`2X DRILL 25/64 (${D}.391) ${H}1.375 MIN`, `${S}${D}.420-.450 X 120${DEG}`, `TAP 3/8-24 STI ${H}1.170 MIN FULL THREAD`, 'INSTALL 3/8-24 X 1.125 THREADED INSERT', 'BREAK TANG', 'PN: MS124818 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.commercial.pn === '1191-6CN1125');
+check('insert 3/8-24 6061 .500 thru -> 1D NAS1130-6F-10', { thread: '3/8-24', thk: '0.500' },
+  [`4X DRILL 25/64 (${D}.391) THRU`, `${S}${D}.420-.450 X 120${DEG}`, 'TAP 3/8-24 STI THRU', 'INSTALL 3/8-24 X .375 THREADED INSERT', 'PN: NAS1130-6F-10', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.commercial.pn === '2TNF-6C-0375' && o.commercial.brand === 'KATO' && !o.commercial.alt);
+// v1.10.0: auto length prefers tangless, so 1.500 blind takes 2D NAS1130-6F-20 instead of tanged 3D MS124818.
+check('insert 3/8-24 1.500 blind plug auto -> 2D NAS1130-6F-20 (tangless preferred over tanged 3D)', { thread: '3/8-24', thk: '1.500', hole: 'blind', qty: '2' },
+  [`2X DRILL 25/64 (${D}.391) ${H}1.000 MIN`, `${S}${D}.420-.450 X 120${DEG}`, `TAP 3/8-24 STI ${H}.790 MIN FULL THREAD`, 'INSTALL 3/8-24 X .750 THREADED INSERT', 'PN: NAS1130-6F-20', 'CAGE: 80205', 'NEAR SIDE'], o => !o.nonCompliant && o.autoLen === '2.0' && o.commercial.pn === '2TNF-6C-0750');
+check('insert 3/8-24 1.500 blind, 3D picked -> tanged MS124818 with notice + 2D action', { thread: '3/8-24', thk: '1.500', hole: 'blind', qty: '2', len: '3.0' },
+  [`2X DRILL 25/64 (${D}.391) ${H}1.375 MIN`, `${S}${D}.420-.450 X 120${DEG}`, `TAP 3/8-24 STI ${H}1.170 MIN FULL THREAD`, 'INSTALL 3/8-24 X 1.125 THREADED INSERT', 'BREAK TANG', 'PN: MS124818 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'],
+  o => !o.nonCompliant && o.insertType === 'tanged' && o.commercial.pn === '1191-6CN1125' && o.commercial.brand === 'Heli-Coil' && o.info.some(t => t.startsWith('No NAS1130 tangless PN exists for 3/8-24 3D')) && o.infoActions?.[0]?.patch.len === '2.0' && o.choices.find(c => c.value === '3.0').label.endsWith(' - tanged'));
 check('insert 3/8-24 2.5D bottoming depth 1.104, plug 1.187', { thread: '3/8-24', thk: '2.000', hole: 'blind', tap: 'bottoming', len: '2.5' },
   [`4X DRILL 25/64 (${D}.391) ${H}1.104 MIN`, `${S}${D}.420-.450 X 120${DEG}`, `TAP 3/8-24 STI ${H}.980 MIN FULL THREAD`, 'INSTALL 3/8-24 X .938 THREADED INSERT', 'BREAK TANG', 'PN: MS124778 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => o.row.min_drill_depth_plug_tap_FP === '1.187');
-check('insert 1/2-20 A304 1.000 thru legacy far -> 1.5D MS21208F8-15', { thread: '1/2-20', material: 'A304 (annealed)', thk: '1.000', pnmode: 'legacy', side: 'far', qty: '1' },
-  [`DRILL 33/64 (${D}.516) THRU`, `${S}${D}.560-.590 X 120${DEG}`, 'TAP 1/2-20 STI THRU', 'INSTALL 1/2-20 X .750 THREADED INSERT', 'BREAK TANG', 'PN: MS21208F8-15 UNCOATED', 'CAGE: 96906', 'FAR SIDE'], o => !o.nonCompliant);
+check('insert 1/2-20 A304 1.000 thru legacy far -> 1.5D tanged MS124700 (no NAS1130; legacy mode ignored)', { thread: '1/2-20', material: 'A304 (annealed)', thk: '1.000', pnmode: 'legacy', side: 'far', qty: '1' },
+  [`DRILL 33/64 (${D}.516) THRU`, `${S}${D}.560-.590 X 120${DEG}`, 'TAP 1/2-20 STI THRU', 'INSTALL 1/2-20 X .750 THREADED INSERT', 'BREAK TANG', 'PN: MS124700 UNCOATED', 'CAGE: 80205', 'FAR SIDE'], o => !o.nonCompliant);
 check('insert 1/2-20 5052 .500 thru -> no length fits (1D needs .550)', { thread: '1/2-20', material: '5052-H32', thk: '0.500' },
   [`4X DRILL 33/64 (${D}.516) THRU`, `${S}${D}.560-.590 X 120${DEG}`, 'TAP 1/2-20 STI THRU', 'INSTALL 1/2-20 X .500 THREADED INSERT', 'BREAK TANG', 'PN: MS124660 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'], o => o.nonCompliant && o.warnings[0].text.includes('.550'));
 check('insert 1/2-20 2.000 thru -> 3D MS124820', { thread: '1/2-20', thk: '2.000' },
@@ -194,10 +198,12 @@ gold('nut 5/16-24 .125 -> M45938/1-22C', { type: 'nut', thread: '5/16-24', thk: 
   '4X DRILL Z (\u00d8.413) THRU\nINSTALL 5/16-24 SHANK 3 SELF-CLINCHING NUT\nPN: M45938/1-22C\nCAGE: 80205\nNEAR SIDE', o => o.commercial.pn === 'CLS-0524-3');
 gold('nut 5/16-24 A304 .060 -> commercial SP-0524-1', { type: 'nut', thread: '5/16-24', thk: '0.060', material: 'A304 (annealed)' },
   '4X DRILL Z (\u00d8.413) THRU\nINSTALL 5/16-24 SHANK 1 SELF-CLINCHING NUT\nPN: SP-0524-1\nCAGE: 46384\nNEAR SIDE', o => o.commercialOnly);
-gold('insert 5/16-24 .500 thru -> 1D MS124657', { type: 'insert', thread: '5/16-24', thk: '0.500' },
-  '4X DRILL 21/64 (\u00d8.328) THRU\n<HOLE-SINK>\u00d8.360-.390 X 120\u00b0\nTAP 5/16-24 STI THRU\nINSTALL 5/16-24 X .312 THREADED INSERT\nBREAK TANG\nPN: MS124657 UNCOATED\nCAGE: 80205\nNEAR SIDE', o => o.commercial.pn === '1191-5CN312');
-gold('insert 5/16-24 1.500 blind -> 3D MS124817', { type: 'insert', thread: '5/16-24', thk: '1.500', hole: 'blind' },
-  '4X DRILL 21/64 (\u00d8.328) <HOLE-DEPTH>1.342 MIN\n<HOLE-SINK>\u00d8.360-.390 X 120\u00b0\nTAP 5/16-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD\nINSTALL 5/16-24 X .938 THREADED INSERT\nBREAK TANG\nPN: MS124817 UNCOATED\nCAGE: 80205\nNEAR SIDE');
+gold('insert 5/16-24 .500 thru -> 1D NAS1130-5F-10', { type: 'insert', thread: '5/16-24', thk: '0.500' },
+  '4X DRILL 21/64 (\u00d8.328) THRU\n<HOLE-SINK>\u00d8.360-.390 X 120\u00b0\nTAP 5/16-24 STI THRU\nINSTALL 5/16-24 X .312 THREADED INSERT\nPN: NAS1130-5F-10\nCAGE: 80205\nNEAR SIDE', o => o.commercial.pn === '2TNF-5C-0312');
+gold('insert 5/16-24 1.500 blind auto -> 2.5D NAS1130-5F-25 (tangless preferred)', { type: 'insert', thread: '5/16-24', thk: '1.500', hole: 'blind' },
+  '4X DRILL 21/64 (\u00d8.328) <HOLE-DEPTH>1.186 MIN\n<HOLE-SINK>\u00d8.360-.390 X 120\u00b0\nTAP 5/16-24 STI <HOLE-DEPTH>.820 MIN FULL THREAD\nINSTALL 5/16-24 X .781 THREADED INSERT\nPN: NAS1130-5F-25\nCAGE: 80205\nNEAR SIDE');
+gold('insert 5/16-24 1.500 blind 3D picked -> tanged MS124817 with notice', { type: 'insert', thread: '5/16-24', thk: '1.500', hole: 'blind', len: '3.0' },
+  '4X DRILL 21/64 (\u00d8.328) <HOLE-DEPTH>1.342 MIN\n<HOLE-SINK>\u00d8.360-.390 X 120\u00b0\nTAP 5/16-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD\nINSTALL 5/16-24 X .938 THREADED INSERT\nBREAK TANG\nPN: MS124817 UNCOATED\nCAGE: 80205\nNEAR SIDE', o => o.info.some(t => t.includes('5/16-24 3D')) && o.infoActions?.[0]?.patch.len === '2.5');
 { const t = threadTypes('5/16-24', data), o = compute({ ...BASE, type: 'stud', thread: '5/16-24', thk: '0.125' }, data), w = o.warnings[0];
   const ok = t.insert && t.nut && !t.stud && o.noteText === '' && w.noData && w.text.includes('M63540/1 covers 5/16-18 only') && w.actions.some(a => a.patch.thread === '1/4-20') && !w.actions.some(a => a.patch.thread === '5/16-18');
   if (!ok) { fail++; console.log('FAIL stud 5/16-24', t, o.warnings); } else console.log('ok   stud 5/16-24: none exists, warns, offers 1/4-20'); }
@@ -208,5 +214,35 @@ gold('insert 5/16-24 1.500 blind -> 3D MS124817', { type: 'insert', thread: '5/1
   const bad = [...cases.filter(([st, tc]) => { const r = pitchSwitch(st, tc); return !(r && r.patch.thread === '5/16-24' && r.text.startsWith('Thread pitch changed from 5/16-18 to 5/16-24. 5/16-18 is not offered')); }),
     ...none.filter(st => pitchSwitch(st, true) !== null)];
   if (bad.length) { fail++; console.log('FAIL pitchSwitch', bad); } else console.log('ok   5/16-18 links move to 5/16-24 with notice; no other switching'); }
+
+// ---------------------------------------------------------------- v1.10.0 NAS1130 tangless switch
+check('10-32 2D thru -> NAS1130-3-20, no UNCOATED / BREAK TANG, KATO + Heli-Coil alt', { thk: '1.000', len: '2.0', qty: '1' },
+  ['DRILL #7 (\u00d8.201) THRU', '<HOLE-SINK>\u00d8.230-.260 X 120\u00b0', 'TAP 10-32 STI THRU', 'INSTALL 10-32 X .380 THREADED INSERT', 'PN: NAS1130-3-20', 'CAGE: 80205', 'NEAR SIDE'],
+  o => o.insertType === 'tangless' && o.commercial.pn === '2TNF-3C-0380' && o.commercial.brand === 'KATO' && o.commercial.alt === 'T1191-3C380' && !o.info.some(t => t.includes('NAS1130 tangless PN')) && o.details.some(([k, v]) => k === 'Replaces (tanged)' && v === 'MS124735'));
+check('1/2-20 1D -> tanged MS124660 + gap notice with KATO commercial note', { thread: '1/2-20', thk: '1.000', len: '1.0', qty: '1' },
+  ['DRILL 33/64 (\u00d8.516) THRU', '<HOLE-SINK>\u00d8.560-.590 X 120\u00b0', 'TAP 1/2-20 STI THRU', 'INSTALL 1/2-20 X .500 THREADED INSERT', 'BREAK TANG', 'PN: MS124660 UNCOATED', 'CAGE: 80205', 'NEAR SIDE'],
+  o => o.insertType === 'tanged' && o.info.some(t => t.includes('No NAS1130 tangless PN exists for 1/2-20 1D') && t.includes('2TNF-8C')) && !o.infoActions);
+{ // Every in-scope row: tangless notes never contain UNCOATED or BREAK TANG; tanged ones always do; legacy mode never
+  // changes an insert note; commercial PNs never appear in the note; hole prep and geometry match v1.9.0 (snapshot).
+  const snap = JSON.parse(readFileSync(new URL('./insert_prep_v1.9.0.json', import.meta.url), 'utf8'));
+  const bad = [];
+  for (const r of data.inserts.filter(r => r.in_app_scope === 'Y')) for (const hole of ['thru', 'blind']) for (const tap of ['plug', 'bottoming']) {
+    const st = { thread: r.thread, len: r.length_dia_mult, thk: '3.000', hole, tap };
+    const o = compute({ ...BASE, ...st }, data), ol = compute({ ...BASE, ...st, pnmode: 'legacy' }, data);
+    const tl = r.insert_type === 'tangless';
+    if (tl !== /^NAS1130-(04|06|08|3|4|5F|6F|3C|4F|5C)-(10|15|20|25|30)$/.test(r.note_pn)) bad.push(['pn format', r.note_pn]);
+    if (tl && r.note_pn.slice(-2) !== String(Math.round(Number(r.length_dia_mult) * 10))) bad.push(['length code', r.note_pn]);
+    if (tl && (o.noteText.includes('UNCOATED') || o.noteText.includes('BREAK TANG'))) bad.push(['tangless suffix', r.note_pn]);
+    if (!tl && !(o.noteText.includes(`PN: ${r.note_pn} UNCOATED`) && o.noteText.includes('BREAK TANG'))) bad.push(['tanged lines', r.note_pn]);
+    if (ol.noteText !== o.noteText || o.noteText.includes('MS21208')) bad.push(['legacy', r.note_pn]);
+    if ((o.commercial.pn && o.noteText.includes(o.commercial.pn)) || /UNCOATED/.test(o.commercial.pn + (o.commercial.alt || ''))) bad.push(['commercial', r.note_pn]);
+    const key = `${r.thread}|${r.length_dia_mult}|${hole}|${tap}`;
+    if (JSON.stringify({ prep: o.prep, geom: o.geom }) !== JSON.stringify(snap[key])) bad.push(['prep changed', key]);
+  }
+  const tanged = data.inserts.filter(r => r.in_app_scope === 'Y' && r.insert_type === 'tanged').map(r => `${r.thread} ${r.length_dia_mult}`).sort();
+  const gaps = ['1/2-20 1.0', '1/2-20 1.5', '1/2-20 2.0', '1/2-20 2.5', '1/2-20 3.0', '3/8-24 2.5', '3/8-24 3.0', '5/16-24 3.0'].sort();
+  if (data.inserts.length !== 55 || JSON.stringify(tanged) !== JSON.stringify(gaps)) bad.push(['gap rows', tanged]);
+  if (bad.length) { fail++; console.log('FAIL NAS1130 row sweep', bad.slice(0, 10)); } else console.log('ok   NAS1130 row sweep: suffixes, tanged gaps, legacy ignored, hole prep unchanged vs v1.9.0');
+}
 
 if (fail) { console.log(fail + ' failed'); process.exitCode = 1; } else console.log('all passed');

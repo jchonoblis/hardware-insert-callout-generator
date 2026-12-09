@@ -16,7 +16,7 @@ async function loadCSV(name) {
 async function init() {
   $('ver').textContent = `v${APP_VERSION}`;
   try {
-    const [inserts, nuts, studs, spNuts, fh4Studs, materials, src, stack, studPerf, clinchDrills, threads] = await Promise.all(['hardware_ms21208.csv', 'hardware_m45938_1.csv', 'hardware_m63540_1.csv', 'hardware_pem_sp.csv', 'hardware_pem_fh4.csv', 'materials.csv', 'sources.csv', 'hardware_stud_stack.csv', 'pem_fh_performance.csv', 'clinch_drills.csv', 'threads.csv'].map(loadCSV));
+    const [inserts, nuts, studs, spNuts, fh4Studs, materials, src, stack, studPerf, clinchDrills, threads] = await Promise.all(['hardware_nas1130.csv', 'hardware_m45938_1.csv', 'hardware_m63540_1.csv', 'hardware_pem_sp.csv', 'hardware_pem_fh4.csv', 'materials.csv', 'sources.csv', 'hardware_stud_stack.csv', 'pem_fh_performance.csv', 'clinch_drills.csv', 'threads.csv'].map(loadCSV));
     // Commercial-only PEM rows (no mil PN) join the same pools; auto-select uses them only when no mil part is rated.
     data = { inserts, nuts: [...nuts, ...spNuts], studs: [...studs, ...fh4Studs], materials, stack, studPerf, clinchDrills, threads };
     for (const r of src) sources[r.id] = r;
@@ -90,6 +90,9 @@ function setVisibility() {
     el.hidden = !(f === t || (f === 'clinch' && t !== 'insert') || (f === 'insert-blind' && t === 'insert' && state.hole === 'blind'));
   });
   $('len-label').textContent = LEN_LABEL[t];
+  // v1.10.0: inserts are NAS1130 only (legacy MS21208 PN mode removed), so the legacy option is disabled for inserts.
+  $('pnmode').querySelector('option[value="legacy"]').disabled = t === 'insert';
+  $('pnmode-hint').hidden = t !== 'insert';
   // v1.9.0: threads with no in-scope rows for the selected type (5/16-24, 3/8-24 and 1/2-20 for studs) are disabled.
   // The current thread stays enabled so its warning and one-click fixes still show.
   const off = [];
@@ -327,6 +330,7 @@ function update(pushHash = true) {
   else if (o.commercial.isNotePN) c.innerHTML = `<span class="ref-k">Commercial PN (PEM)</span><span class="ref-v">${esc(o.commercial.pn)}</span>` +
     `<span class="basis">${esc(o.commercial.basis || '')}</span>`;
   else c.innerHTML = `<span class="ref-k">Commercial reference (${esc(o.commercial.brand || 'PEM')})</span><span class="ref-v">${o.commercial.pn ? esc(o.commercial.pn) : `No ${esc(o.commercial.brand || 'PEM')} equivalent`}</span>` +
+    (o.commercial.alt ? `<span class="ref-k">Alternate (Heli-Coil)</span><span class="ref-v">${esc(o.commercial.alt)}</span>` : '') +
     `<span class="basis">${o.commercial.pn ? 'Dimensional equivalent, reference only. Not part of the note; verify before substituting. ' : ''}${esc(o.commercial.basis || '')}</span>`;
   c.title = o.commercial?.basis || '';
   // pitch-switch notice (information, not a compliance warning)
@@ -341,7 +345,13 @@ function update(pushHash = true) {
     applyPitch(state.type !== prevType);
     writeForm(); update();
   }));
-  $('info').innerHTML = o.info.map(t => `<li>${esc(t)}</li>`).join('');
+  $('info').innerHTML = o.info.map(t => `<li>${esc(t)}</li>`).join('') +
+    (o.infoActions?.length ? `<li class="info-acts">${o.infoActions.map((a, j) => `<button type="button" data-ia="${j}">${esc(a.label)}</button>`).join('')}</li>` : '');
+  $('info').querySelectorAll('button[data-ia]').forEach(b => b.addEventListener('click', () => {
+    Object.assign(state, o.infoActions[b.dataset.ia].patch);
+    notice = '';
+    writeForm(); update();
+  }));
   $('details').innerHTML = (o.details || []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   // sources for the row
   const matSrc = (data.materials.find(m => m.material === state.material)?.sources || '').match(/S-[A-Z0-9-]+/g) || [];
@@ -349,7 +359,7 @@ function update(pushHash = true) {
   const skip = o.commercialOnly ? ['S-45938', 'S-63540'] : { insert: ['S-45938', 'S-63540', 'S-PEMSS'], nut: ['S-63540', 'S-PEMSS'], stud: ['S-45938', 'S-PEMSS'] }[state.type];
   const stackSrc = state.type === 'stud' ? ((data.stack.find(r => r.thread === state.thread)?.sources || '').match(/S-[A-Z0-9-]+/g) || []) : [];
   const drillSrc = state.type !== 'insert' && o.row ? ['S-DRILL'] : [];
-  const ids = [...new Set([...((o.row?.sources || '').match(/S-[A-Z0-9-]+/g) || []), ...stackSrc, ...drillSrc, ...matSrc.filter(id => !skip.includes(id)), o.commercialOnly ? 'S-PEMCAGE' : { insert: 'S-CAGE-INS', nut: 'S-CAGE-NUT', stud: 'S-CAGE-STUD' }[state.type]])];
+  const ids = [...new Set([...((o.row?.sources || '').match(/S-[A-Z0-9-]+/g) || []), ...stackSrc, ...drillSrc, ...matSrc.filter(id => !skip.includes(id)), o.commercialOnly ? 'S-PEMCAGE' : { insert: o.insertType === 'tangless' ? 'S-NAS-CAGE' : 'S-CAGE-INS', nut: 'S-CAGE-NUT', stud: 'S-CAGE-STUD' }[state.type]])];
   $('sources').innerHTML = ids.map(id => sources[id] ? `<li><a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].document)}</a></li>` : '').join('') +
     (o.row?.verification ? `<li class="ver">Verification: ${esc(o.row.verification)}</li>` : '');
   // graphic

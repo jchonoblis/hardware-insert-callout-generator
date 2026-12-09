@@ -1,8 +1,8 @@
-# Hardware data (v0.18, confirmed-only)
+# Hardware data (v0.19, confirmed-only)
 
 | File | Rows | Content |
 |---|---|---|
-| hardware_ms21208.csv | 55 | Helical inserts 4-40, 6-32, 8-32, 10-24, 10-32, 1/4-20, 1/4-28, 5/16-18 (spec record only), 5/16-24, 3/8-24, 1/2-20; 1D-3D |
+| hardware_nas1130.csv | 55 | Helical inserts, free running CRES: NAS1130 tangless (47 rows) and MS tanged where NAS1130 has no PN (8 rows); 4-40, 6-32, 8-32, 10-24, 10-32, 1/4-20, 1/4-28, 5/16-18 (spec record only), 5/16-24, 3/8-24, 1/2-20; 1D-3D |
 | hardware_m45938_1.csv | 64 | Clinch nuts 2-56 through 1/2-20 (all Table I dashes 1-29), incl. 1/4-28 and 5/16-24; carbon, CRES, aluminum dashes |
 | hardware_m63540_1.csv | 112 | Flush-head studs 2-56 through 5/16-18 (5/16-18 spec record only); carbon and CRES |
 | hardware_pem_sp.csv | 18 | PEM SP (PEM 300) clinch nuts 4-40, 6-32, 8-32, 10-32, 1/4-20, 5/16-24, 3/8-24; commercial only, no mil PN |
@@ -12,10 +12,10 @@
 | hardware_stud_stack.csv | 6 | Stud length basis per thread: NAS1149 CRES washer and MS21044C / MS17830-4C / MS17830-5C lock nut |
 | clinch_drills.csv | 16 | Standard drill for each clinch nut and stud spec hole |
 | threads.csv | 9 (8 in app) | Thread sizes offered in the app: major diameter, threads per inch, series, PEM thread code (blank for 3/8-24 and 1/2-20, which have no PEM stud) |
-| sources.csv | 39 | Source IDs referenced in each row |
+| sources.csv | 46 | Source IDs referenced in each row |
 
 Rules
-- `note_pn` / `note_cage` are what the drawing note prints (current mil PN, CAGE 80205). `legacy_pn` / `legacy_cage` are kept for reference.
+- `note_pn` / `note_cage` are what the drawing note prints (current mil PN, CAGE 80205). `legacy_pn` / `legacy_cage` are kept for reference (nuts and studs only; removed from the insert file in v0.19).
 - Exception: rows with `commercial_only` = Y (SP nuts, FH4 studs) print the PEM catalog PN and PEM CAGE 46384, because PEM's MIL cross reference lists no military PN for SP, FH4 or FHP. The app uses them only when no mil part is rated for the substrate (A304), or when the user selects them.
 - Every row is CONFIRMED against the spec or standard. Cross-source checks: insert FP/FB/H match NASM33537 and Heli-Coil and pass the NASM33537 formulas. Stud dash grid matches vendor listings.
 - Blank cells are values that are illegible or defective in the source; nothing was guessed. Vendor values appear only in `*_vendor_ref` columns and must not be used in notes.
@@ -55,7 +55,7 @@ Open items
 Commercial PEM reference (reference only, never printed in the note)
 - `commercial_pem_pn` and `commercial_pem_basis` columns in all three hardware CSVs. Matched on thread, material, shank or length, and hole size from the PEM CL and FH data sheets. PEM's MIL cross reference maps the families (45938/1 to CLA/CLS/CLSS, 63540/1 to FH/FHS) but not dash numbers, so the basis column lists dimension differences.
 - For commercial-only rows, `commercial_pem_pn` equals `note_pn`.
-- In hardware_ms21208.csv, `commercial_pem_pn` holds the Heli-Coil commercial PN (1185 coarse / 1191 fine, plain finish) cross-referenced from the MS122xxx/MS124xxx PN (S-HCXREF).
+- In hardware_nas1130.csv, `commercial_pem_pn` holds the KATO tangless 2TNx PN on tangless rows and the Heli-Coil tanged 1185/1191 PN on tanged rows; `commercial_brand` names the brand. `commercial_alt_pn` holds the Heli-Coil tangless T1185/T1191 PN (S-HC600) where one exists.
 - Blank for all inserts (no PEM helical insert) and for nuts without a matching PEM shank length (M45938/1-1A, -19A, -20A).
 
 Clinch-hardware drills (v1.7)
@@ -121,3 +121,12 @@ Clinch-hardware drills (v1.7)
 - Commercial-only SP-0524-1 (A .054, min sheet .056) and SP-0524-2 (A .087, min sheet .090) for A304 (S-PEMSS pg SS-3, SS-23: 470 lb / 170 in-lb and 750 lb / 250 in-lb averages in 304 stainless). No mil PN exists.
 - Nut drill (S-DRILL): Z (.413), at the spec minimum of the .413-.416 hole.
 - Studs: M63540/1 has no 5/16-24 stud, so 5/16-24 is disabled for studs; the warning offers 1/4-20.
+
+## NAS1130 tangless switch (v1.10.0, data v0.19)
+- File renamed `hardware_ms21208.csv` to `hardware_nas1130.csv`. New columns: `insert_type` (tangless / tanged), `replaces_ms_pn` (the MS122xxx/MS124xxx tanged PN a tangless row replaces; reference only, never printed), `commercial_brand`, `commercial_alt_pn`. Removed: `legacy_pn`, `legacy_cage` (MS21208, CAGE 96906; history only).
+- PN source (S-KATO-XREF-PDF): KATO CoilThread Part Numbers & Cross References, Unified Coarse and Unified Fine Non-Locking tables, which list tangless KATO 2TNx and NAS1130 PNs next to the tanged KATO, MS and Heli-Coil PNs. Cross-checked with the KATO online tangless cross reference (S-KATO-TANGLESS). Format: NAS1130-<size>-<length>, size 04/06/08/3C/3/4/4F/5C/5F/6F, length 10/15/20/25/30 = 1D-3D. No finish letter = plain CRES (D dry film, P cadmium), so tangless notes print no UNCOATED.
+- Gap rows (tanged, `tang` = BREAK TANG after installation): 1/2-20 1D-3D (MS124660/700/740/780/820), 5/16-24 3D (MS124817), 3/8-24 2.5D/3D (MS124778/818). The KATO table lists no NAS1130 PN for these. Their commercial reference stays Heli-Coil 1191.
+- 5/16-18 (spec record only, `in_app_scope` N) converts to NAS1130-5C-10 to -30 (2TNC-5C-0312 to -0938). 10-24 and 1/4-28 (out of scope) convert to NAS1130-3C and NAS1130-4F.
+- Heli-Coil tangless alternates (S-HC600) exist only up to 1/4 in at 1D-2D: T1185-04C/06C/2C/3C/4C and T1191-3C/4C. Each was read from HC600 by MS PN; none was derived.
+- Hole-prep columns (drill, tap, countersink, FP, FB, H, flange thickness, set-down) are unchanged: tangless inserts use the same NASM33537 holes.
+- CAGE 80205 is the NAS1130 design holder (S-NAS-CAGE). NAS1130 status: active, reaffirmed 01-MAY-2022 (S-NAS1130-ASSIST).
