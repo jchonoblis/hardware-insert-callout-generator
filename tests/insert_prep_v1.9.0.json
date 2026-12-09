@@ -1,0 +1,4322 @@
+{
+ "4-40|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.318,
+   "depthLabel": ".318",
+   "H": 0.14,
+   "HLabel": ".140",
+   "Ln": 0.112,
+   "LnLabel": ".112",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.212,
+   "depthLabel": ".212",
+   "H": 0.14,
+   "HLabel": ".140",
+   "Ln": 0.112,
+   "LnLabel": ".112",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.318 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.140 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.318,
+   "depthLabel": ".318",
+   "H": 0.14,
+   "HLabel": ".140",
+   "Ln": 0.112,
+   "LnLabel": ".112",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.212 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.140 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.212,
+   "depthLabel": ".212",
+   "H": 0.14,
+   "HLabel": ".140",
+   "Ln": 0.112,
+   "LnLabel": ".112",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.374,
+   "depthLabel": ".374",
+   "H": 0.19,
+   "HLabel": ".190",
+   "Ln": 0.168,
+   "LnLabel": ".168",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.268,
+   "depthLabel": ".268",
+   "H": 0.19,
+   "HLabel": ".190",
+   "Ln": 0.168,
+   "LnLabel": ".168",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.374 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.190 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.374,
+   "depthLabel": ".374",
+   "H": 0.19,
+   "HLabel": ".190",
+   "Ln": 0.168,
+   "LnLabel": ".168",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.268 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.190 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.268,
+   "depthLabel": ".268",
+   "H": 0.19,
+   "HLabel": ".190",
+   "Ln": 0.168,
+   "LnLabel": ".168",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.43,
+   "depthLabel": ".430",
+   "H": 0.25,
+   "HLabel": ".250",
+   "Ln": 0.224,
+   "LnLabel": ".224",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.324,
+   "depthLabel": ".324",
+   "H": 0.25,
+   "HLabel": ".250",
+   "Ln": 0.224,
+   "LnLabel": ".224",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.430 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.250 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.43,
+   "depthLabel": ".430",
+   "H": 0.25,
+   "HLabel": ".250",
+   "Ln": 0.224,
+   "LnLabel": ".224",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.324 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.250 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.324,
+   "depthLabel": ".324",
+   "H": 0.25,
+   "HLabel": ".250",
+   "Ln": 0.224,
+   "LnLabel": ".224",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.486,
+   "depthLabel": ".486",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.28,
+   "LnLabel": ".280",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.38,
+   "depthLabel": ".380",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.28,
+   "LnLabel": ".280",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.486 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.310 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.486,
+   "depthLabel": ".486",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.28,
+   "LnLabel": ".280",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.380 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.310 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.38,
+   "depthLabel": ".380",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.28,
+   "LnLabel": ".280",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.542,
+   "depthLabel": ".542",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.336,
+   "LnLabel": ".336",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) THRU",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.436,
+   "depthLabel": ".436",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.336,
+   "LnLabel": ".336",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.542 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.360 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.542,
+   "depthLabel": ".542",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.336,
+   "LnLabel": ".336",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "4-40|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #31 (Ø.120) <HOLE-DEPTH>.436 MIN",
+   "<HOLE-SINK>Ø.140-.170 X 120°",
+   "TAP 4-40 STI <HOLE-DEPTH>.360 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.025,
+   "D": 0.112,
+   "drill": 0.12,
+   "drillLabel": "#31 (Ø.120)",
+   "depth": 0.436,
+   "depthLabel": ".436",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.336,
+   "LnLabel": ".336",
+   "cskMin": 0.14,
+   "cskMax": 0.17,
+   "cskLabel": "Ø.140-.170 X 120°",
+   "side": "near",
+   "tpi": 40
+  }
+ },
+ "6-32|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.394,
+   "depthLabel": ".394",
+   "H": 0.17,
+   "HLabel": ".170",
+   "Ln": 0.138,
+   "LnLabel": ".138",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.263,
+   "depthLabel": ".263",
+   "H": 0.17,
+   "HLabel": ".170",
+   "Ln": 0.138,
+   "LnLabel": ".138",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.394 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.170 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.394,
+   "depthLabel": ".394",
+   "H": 0.17,
+   "HLabel": ".170",
+   "Ln": 0.138,
+   "LnLabel": ".138",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.263 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.170 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.263,
+   "depthLabel": ".263",
+   "H": 0.17,
+   "HLabel": ".170",
+   "Ln": 0.138,
+   "LnLabel": ".138",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.464,
+   "depthLabel": ".464",
+   "H": 0.24,
+   "HLabel": ".240",
+   "Ln": 0.207,
+   "LnLabel": ".207",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.332,
+   "depthLabel": ".332",
+   "H": 0.24,
+   "HLabel": ".240",
+   "Ln": 0.207,
+   "LnLabel": ".207",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.464 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.240 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.464,
+   "depthLabel": ".464",
+   "H": 0.24,
+   "HLabel": ".240",
+   "Ln": 0.207,
+   "LnLabel": ".207",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.332 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.240 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.332,
+   "depthLabel": ".332",
+   "H": 0.24,
+   "HLabel": ".240",
+   "Ln": 0.207,
+   "LnLabel": ".207",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.532,
+   "depthLabel": ".532",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.276,
+   "LnLabel": ".276",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.401,
+   "depthLabel": ".401",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.276,
+   "LnLabel": ".276",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.532 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.310 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.532,
+   "depthLabel": ".532",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.276,
+   "LnLabel": ".276",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.401 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.310 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.401,
+   "depthLabel": ".401",
+   "H": 0.31,
+   "HLabel": ".310",
+   "Ln": 0.276,
+   "LnLabel": ".276",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.602,
+   "depthLabel": ".602",
+   "H": 0.38,
+   "HLabel": ".380",
+   "Ln": 0.345,
+   "LnLabel": ".345",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.47,
+   "depthLabel": ".470",
+   "H": 0.38,
+   "HLabel": ".380",
+   "Ln": 0.345,
+   "LnLabel": ".345",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.602 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.380 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.602,
+   "depthLabel": ".602",
+   "H": 0.38,
+   "HLabel": ".380",
+   "Ln": 0.345,
+   "LnLabel": ".345",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.470 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.380 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.47,
+   "depthLabel": ".470",
+   "H": 0.38,
+   "HLabel": ".380",
+   "Ln": 0.345,
+   "LnLabel": ".345",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.67,
+   "depthLabel": ".670",
+   "H": 0.45,
+   "HLabel": ".450",
+   "Ln": 0.414,
+   "LnLabel": ".414",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) THRU",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.539,
+   "depthLabel": ".539",
+   "H": 0.45,
+   "HLabel": ".450",
+   "Ln": 0.414,
+   "LnLabel": ".414",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.670 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.450 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.67,
+   "depthLabel": ".670",
+   "H": 0.45,
+   "HLabel": ".450",
+   "Ln": 0.414,
+   "LnLabel": ".414",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "6-32|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #26 (Ø.147) <HOLE-DEPTH>.539 MIN",
+   "<HOLE-SINK>Ø.180-.210 X 120°",
+   "TAP 6-32 STI <HOLE-DEPTH>.450 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.138,
+   "drill": 0.147,
+   "drillLabel": "#26 (Ø.147)",
+   "depth": 0.539,
+   "depthLabel": ".539",
+   "H": 0.45,
+   "HLabel": ".450",
+   "Ln": 0.414,
+   "LnLabel": ".414",
+   "cskMin": 0.18,
+   "cskMax": 0.21,
+   "cskLabel": "Ø.180-.210 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.434,
+   "depthLabel": ".434",
+   "H": 0.2,
+   "HLabel": ".200",
+   "Ln": 0.164,
+   "LnLabel": ".164",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.289,
+   "depthLabel": ".289",
+   "H": 0.2,
+   "HLabel": ".200",
+   "Ln": 0.164,
+   "LnLabel": ".164",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.434 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.200 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.434,
+   "depthLabel": ".434",
+   "H": 0.2,
+   "HLabel": ".200",
+   "Ln": 0.164,
+   "LnLabel": ".164",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.289 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.200 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.289,
+   "depthLabel": ".289",
+   "H": 0.2,
+   "HLabel": ".200",
+   "Ln": 0.164,
+   "LnLabel": ".164",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.516,
+   "depthLabel": ".516",
+   "H": 0.28,
+   "HLabel": ".280",
+   "Ln": 0.246,
+   "LnLabel": ".246",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.371,
+   "depthLabel": ".371",
+   "H": 0.28,
+   "HLabel": ".280",
+   "Ln": 0.246,
+   "LnLabel": ".246",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.516 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.280 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.516,
+   "depthLabel": ".516",
+   "H": 0.28,
+   "HLabel": ".280",
+   "Ln": 0.246,
+   "LnLabel": ".246",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.371 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.280 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.371,
+   "depthLabel": ".371",
+   "H": 0.28,
+   "HLabel": ".280",
+   "Ln": 0.246,
+   "LnLabel": ".246",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.598,
+   "depthLabel": ".598",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.328,
+   "LnLabel": ".328",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.453,
+   "depthLabel": ".453",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.328,
+   "LnLabel": ".328",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.598 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.360 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.598,
+   "depthLabel": ".598",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.328,
+   "LnLabel": ".328",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.453 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.360 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.453,
+   "depthLabel": ".453",
+   "H": 0.36,
+   "HLabel": ".360",
+   "Ln": 0.328,
+   "LnLabel": ".328",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.68,
+   "depthLabel": ".680",
+   "H": 0.44,
+   "HLabel": ".440",
+   "Ln": 0.41,
+   "LnLabel": ".410",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.535,
+   "depthLabel": ".535",
+   "H": 0.44,
+   "HLabel": ".440",
+   "Ln": 0.41,
+   "LnLabel": ".410",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.680 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.440 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.68,
+   "depthLabel": ".680",
+   "H": 0.44,
+   "HLabel": ".440",
+   "Ln": 0.41,
+   "LnLabel": ".410",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.535 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.440 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.535,
+   "depthLabel": ".535",
+   "H": 0.44,
+   "HLabel": ".440",
+   "Ln": 0.41,
+   "LnLabel": ".410",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.762,
+   "depthLabel": ".762",
+   "H": 0.52,
+   "HLabel": ".520",
+   "Ln": 0.492,
+   "LnLabel": ".492",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) THRU",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.617,
+   "depthLabel": ".617",
+   "H": 0.52,
+   "HLabel": ".520",
+   "Ln": 0.492,
+   "LnLabel": ".492",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.762 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.520 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.762,
+   "depthLabel": ".762",
+   "H": 0.52,
+   "HLabel": ".520",
+   "Ln": 0.492,
+   "LnLabel": ".492",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "8-32|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #17 (Ø.173) <HOLE-DEPTH>.617 MIN",
+   "<HOLE-SINK>Ø.200-.230 X 120°",
+   "TAP 8-32 STI <HOLE-DEPTH>.520 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.164,
+   "drill": 0.173,
+   "drillLabel": "#17 (Ø.173)",
+   "depth": 0.617,
+   "depthLabel": ".617",
+   "H": 0.52,
+   "HLabel": ".520",
+   "Ln": 0.492,
+   "LnLabel": ".492",
+   "cskMin": 0.2,
+   "cskMax": 0.23,
+   "cskLabel": "Ø.200-.230 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.472,
+   "depthLabel": ".472",
+   "H": 0.22,
+   "HLabel": ".220",
+   "Ln": 0.19,
+   "LnLabel": ".190",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.315,
+   "depthLabel": ".315",
+   "H": 0.22,
+   "HLabel": ".220",
+   "Ln": 0.19,
+   "LnLabel": ".190",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.472 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.472,
+   "depthLabel": ".472",
+   "H": 0.22,
+   "HLabel": ".220",
+   "Ln": 0.19,
+   "LnLabel": ".190",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.315 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.220 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.315,
+   "depthLabel": ".315",
+   "H": 0.22,
+   "HLabel": ".220",
+   "Ln": 0.19,
+   "LnLabel": ".190",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.568,
+   "depthLabel": ".568",
+   "H": 0.32,
+   "HLabel": ".320",
+   "Ln": 0.285,
+   "LnLabel": ".285",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.41,
+   "depthLabel": ".410",
+   "H": 0.32,
+   "HLabel": ".320",
+   "Ln": 0.285,
+   "LnLabel": ".285",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.568 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.568,
+   "depthLabel": ".568",
+   "H": 0.32,
+   "HLabel": ".320",
+   "Ln": 0.285,
+   "LnLabel": ".285",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.410 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.320 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.41,
+   "depthLabel": ".410",
+   "H": 0.32,
+   "HLabel": ".320",
+   "Ln": 0.285,
+   "LnLabel": ".285",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.662,
+   "depthLabel": ".662",
+   "H": 0.41,
+   "HLabel": ".410",
+   "Ln": 0.38,
+   "LnLabel": ".380",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.505,
+   "depthLabel": ".505",
+   "H": 0.41,
+   "HLabel": ".410",
+   "Ln": 0.38,
+   "LnLabel": ".380",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.662 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.410 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.662,
+   "depthLabel": ".662",
+   "H": 0.41,
+   "HLabel": ".410",
+   "Ln": 0.38,
+   "LnLabel": ".380",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.505 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.410 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.505,
+   "depthLabel": ".505",
+   "H": 0.41,
+   "HLabel": ".410",
+   "Ln": 0.38,
+   "LnLabel": ".380",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.758,
+   "depthLabel": ".758",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.475,
+   "LnLabel": ".475",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.6,
+   "depthLabel": ".600",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.475,
+   "LnLabel": ".475",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.758 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.510 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.758,
+   "depthLabel": ".758",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.475,
+   "LnLabel": ".475",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.600 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.510 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.6,
+   "depthLabel": ".600",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.475,
+   "LnLabel": ".475",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.852,
+   "depthLabel": ".852",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.57,
+   "LnLabel": ".570",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) THRU",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.695,
+   "depthLabel": ".695",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.57,
+   "LnLabel": ".570",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.852 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.600 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.852,
+   "depthLabel": ".852",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.57,
+   "LnLabel": ".570",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "10-32|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL #7 (Ø.201) <HOLE-DEPTH>.695 MIN",
+   "<HOLE-SINK>Ø.230-.260 X 120°",
+   "TAP 10-32 STI <HOLE-DEPTH>.600 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.03125,
+   "D": 0.19,
+   "drill": 0.201,
+   "drillLabel": "#7 (Ø.201)",
+   "depth": 0.695,
+   "depthLabel": ".695",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.57,
+   "LnLabel": ".570",
+   "cskMin": 0.23,
+   "cskMax": 0.26,
+   "cskLabel": "Ø.230-.260 X 120°",
+   "side": "near",
+   "tpi": 32
+  }
+ },
+ "1/4-20|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.675,
+   "depthLabel": ".675",
+   "H": 0.3,
+   "HLabel": ".300",
+   "Ln": 0.25,
+   "LnLabel": ".250",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.45,
+   "depthLabel": ".450",
+   "H": 0.3,
+   "HLabel": ".300",
+   "Ln": 0.25,
+   "LnLabel": ".250",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.675 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.300 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.675,
+   "depthLabel": ".675",
+   "H": 0.3,
+   "HLabel": ".300",
+   "Ln": 0.25,
+   "LnLabel": ".250",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.450 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.300 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.45,
+   "depthLabel": ".450",
+   "H": 0.3,
+   "HLabel": ".300",
+   "Ln": 0.25,
+   "LnLabel": ".250",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.8,
+   "depthLabel": ".800",
+   "H": 0.43,
+   "HLabel": ".430",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.575,
+   "depthLabel": ".575",
+   "H": 0.43,
+   "HLabel": ".430",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.800 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.430 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.8,
+   "depthLabel": ".800",
+   "H": 0.43,
+   "HLabel": ".430",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.575 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.430 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.575,
+   "depthLabel": ".575",
+   "H": 0.43,
+   "HLabel": ".430",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.925,
+   "depthLabel": ".925",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.7,
+   "depthLabel": ".700",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.925 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.925,
+   "depthLabel": ".925",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.700 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.7,
+   "depthLabel": ".700",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 1.05,
+   "depthLabel": "1.050",
+   "H": 0.68,
+   "HLabel": ".680",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.825,
+   "depthLabel": ".825",
+   "H": 0.68,
+   "HLabel": ".680",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>1.050 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.680 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 1.05,
+   "depthLabel": "1.050",
+   "H": 0.68,
+   "HLabel": ".680",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.825 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.680 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.825,
+   "depthLabel": ".825",
+   "H": 0.68,
+   "HLabel": ".680",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 1.175,
+   "depthLabel": "1.175",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) THRU",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.95,
+   "depthLabel": ".950",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>1.175 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.800 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 1.175,
+   "depthLabel": "1.175",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/4-20|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL H (Ø.266) <HOLE-DEPTH>.950 MIN",
+   "<HOLE-SINK>Ø.310-.340 X 120°",
+   "TAP 1/4-20 STI <HOLE-DEPTH>.800 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.25,
+   "drill": 0.266,
+   "drillLabel": "H (Ø.266)",
+   "depth": 0.95,
+   "depthLabel": ".950",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.31,
+   "cskMax": 0.34,
+   "cskLabel": "Ø.310-.340 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "3/8-24|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.625,
+   "depthLabel": ".625",
+   "H": 0.42,
+   "HLabel": ".420",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.542,
+   "depthLabel": ".542",
+   "H": 0.42,
+   "HLabel": ".420",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>.625 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.420 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.625,
+   "depthLabel": ".625",
+   "H": 0.42,
+   "HLabel": ".420",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>.542 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.420 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.542,
+   "depthLabel": ".542",
+   "H": 0.42,
+   "HLabel": ".420",
+   "Ln": 0.375,
+   "LnLabel": ".375",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.812,
+   "depthLabel": ".812",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.562,
+   "LnLabel": ".562",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.729,
+   "depthLabel": ".729",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.562,
+   "LnLabel": ".562",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>.812 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.600 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.812,
+   "depthLabel": ".812",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.562,
+   "LnLabel": ".562",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>.729 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.600 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.729,
+   "depthLabel": ".729",
+   "H": 0.6,
+   "HLabel": ".600",
+   "Ln": 0.562,
+   "LnLabel": ".562",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1,
+   "depthLabel": "1.000",
+   "H": 0.79,
+   "HLabel": ".790",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.917,
+   "depthLabel": ".917",
+   "H": 0.79,
+   "HLabel": ".790",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>1.000 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.790 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1,
+   "depthLabel": "1.000",
+   "H": 0.79,
+   "HLabel": ".790",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>.917 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.790 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 0.917,
+   "depthLabel": ".917",
+   "H": 0.79,
+   "HLabel": ".790",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.187,
+   "depthLabel": "1.187",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.104,
+   "depthLabel": "1.104",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>1.187 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.187,
+   "depthLabel": "1.187",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>1.104 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.104,
+   "depthLabel": "1.104",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.375,
+   "depthLabel": "1.375",
+   "H": 1.17,
+   "HLabel": "1.170",
+   "Ln": 1.125,
+   "LnLabel": "1.125",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) THRU",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.292,
+   "depthLabel": "1.292",
+   "H": 1.17,
+   "HLabel": "1.170",
+   "Ln": 1.125,
+   "LnLabel": "1.125",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>1.375 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>1.170 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.375,
+   "depthLabel": "1.375",
+   "H": 1.17,
+   "HLabel": "1.170",
+   "Ln": 1.125,
+   "LnLabel": "1.125",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "3/8-24|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 25/64 (Ø.391) <HOLE-DEPTH>1.292 MIN",
+   "<HOLE-SINK>Ø.420-.450 X 120°",
+   "TAP 3/8-24 STI <HOLE-DEPTH>1.170 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.375,
+   "drill": 0.3906,
+   "drillLabel": "25/64 (Ø.391)",
+   "depth": 1.292,
+   "depthLabel": "1.292",
+   "H": 1.17,
+   "HLabel": "1.170",
+   "Ln": 1.125,
+   "LnLabel": "1.125",
+   "cskMin": 0.42,
+   "cskMax": 0.45,
+   "cskLabel": "Ø.420-.450 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "1/2-20|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.8,
+   "depthLabel": ".800",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.7,
+   "depthLabel": ".700",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>.800 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.8,
+   "depthLabel": ".800",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>.700 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.7,
+   "depthLabel": ".700",
+   "H": 0.55,
+   "HLabel": ".550",
+   "Ln": 0.5,
+   "LnLabel": ".500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.05,
+   "depthLabel": "1.050",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.95,
+   "depthLabel": ".950",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.050 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>.800 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.05,
+   "depthLabel": "1.050",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>.950 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>.800 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 0.95,
+   "depthLabel": ".950",
+   "H": 0.8,
+   "HLabel": ".800",
+   "Ln": 0.75,
+   "LnLabel": ".750",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.3,
+   "depthLabel": "1.300",
+   "H": 1.05,
+   "HLabel": "1.050",
+   "Ln": 1,
+   "LnLabel": "1.000",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.2,
+   "depthLabel": "1.200",
+   "H": 1.05,
+   "HLabel": "1.050",
+   "Ln": 1,
+   "LnLabel": "1.000",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.300 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.050 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.3,
+   "depthLabel": "1.300",
+   "H": 1.05,
+   "HLabel": "1.050",
+   "Ln": 1,
+   "LnLabel": "1.000",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.200 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.050 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.2,
+   "depthLabel": "1.200",
+   "H": 1.05,
+   "HLabel": "1.050",
+   "Ln": 1,
+   "LnLabel": "1.000",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.55,
+   "depthLabel": "1.550",
+   "H": 1.3,
+   "HLabel": "1.300",
+   "Ln": 1.25,
+   "LnLabel": "1.250",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.45,
+   "depthLabel": "1.450",
+   "H": 1.3,
+   "HLabel": "1.300",
+   "Ln": 1.25,
+   "LnLabel": "1.250",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.550 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.300 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.55,
+   "depthLabel": "1.550",
+   "H": 1.3,
+   "HLabel": "1.300",
+   "Ln": 1.25,
+   "LnLabel": "1.250",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.450 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.300 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.45,
+   "depthLabel": "1.450",
+   "H": 1.3,
+   "HLabel": "1.300",
+   "Ln": 1.25,
+   "LnLabel": "1.250",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.8,
+   "depthLabel": "1.800",
+   "H": 1.55,
+   "HLabel": "1.550",
+   "Ln": 1.5,
+   "LnLabel": "1.500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) THRU",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.7,
+   "depthLabel": "1.700",
+   "H": 1.55,
+   "HLabel": "1.550",
+   "Ln": 1.5,
+   "LnLabel": "1.500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.800 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.8,
+   "depthLabel": "1.800",
+   "H": 1.55,
+   "HLabel": "1.550",
+   "Ln": 1.5,
+   "LnLabel": "1.500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "1/2-20|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 33/64 (Ø.516) <HOLE-DEPTH>1.700 MIN",
+   "<HOLE-SINK>Ø.560-.590 X 120°",
+   "TAP 1/2-20 STI <HOLE-DEPTH>1.550 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.05,
+   "D": 0.5,
+   "drill": 0.5156,
+   "drillLabel": "33/64 (Ø.516)",
+   "depth": 1.7,
+   "depthLabel": "1.700",
+   "H": 1.55,
+   "HLabel": "1.550",
+   "Ln": 1.5,
+   "LnLabel": "1.500",
+   "cskMin": 0.56,
+   "cskMax": 0.59,
+   "cskLabel": "Ø.560-.590 X 120°",
+   "side": "near",
+   "tpi": 20
+  }
+ },
+ "5/16-24|1.0|thru|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.718,
+   "depthLabel": ".718",
+   "H": 0.35,
+   "HLabel": ".350",
+   "Ln": 0.312,
+   "LnLabel": ".312",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.479,
+   "depthLabel": ".479",
+   "H": 0.35,
+   "HLabel": ".350",
+   "Ln": 0.312,
+   "LnLabel": ".312",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.0|blind|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.718 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.350 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.718,
+   "depthLabel": ".718",
+   "H": 0.35,
+   "HLabel": ".350",
+   "Ln": 0.312,
+   "LnLabel": ".312",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.479 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.350 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.479,
+   "depthLabel": ".479",
+   "H": 0.35,
+   "HLabel": ".350",
+   "Ln": 0.312,
+   "LnLabel": ".312",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.5|thru|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.874,
+   "depthLabel": ".874",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.469,
+   "LnLabel": ".469",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.635,
+   "depthLabel": ".635",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.469,
+   "LnLabel": ".469",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.5|blind|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.874 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.510 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.874,
+   "depthLabel": ".874",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.469,
+   "LnLabel": ".469",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|1.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.635 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.510 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.635,
+   "depthLabel": ".635",
+   "H": 0.51,
+   "HLabel": ".510",
+   "Ln": 0.469,
+   "LnLabel": ".469",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.0|thru|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.03,
+   "depthLabel": "1.030",
+   "H": 0.67,
+   "HLabel": ".670",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.791,
+   "depthLabel": ".791",
+   "H": 0.67,
+   "HLabel": ".670",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.0|blind|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>1.030 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.670 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.03,
+   "depthLabel": "1.030",
+   "H": 0.67,
+   "HLabel": ".670",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.791 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.670 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.791,
+   "depthLabel": ".791",
+   "H": 0.67,
+   "HLabel": ".670",
+   "Ln": 0.625,
+   "LnLabel": ".625",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.5|thru|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.186,
+   "depthLabel": "1.186",
+   "H": 0.82,
+   "HLabel": ".820",
+   "Ln": 0.781,
+   "LnLabel": ".781",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.5|thru|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.947,
+   "depthLabel": ".947",
+   "H": 0.82,
+   "HLabel": ".820",
+   "Ln": 0.781,
+   "LnLabel": ".781",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.5|blind|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>1.186 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.820 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.186,
+   "depthLabel": "1.186",
+   "H": 0.82,
+   "HLabel": ".820",
+   "Ln": 0.781,
+   "LnLabel": ".781",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|2.5|blind|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>.947 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.820 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 0.947,
+   "depthLabel": ".947",
+   "H": 0.82,
+   "HLabel": ".820",
+   "Ln": 0.781,
+   "LnLabel": ".781",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|3.0|thru|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.342,
+   "depthLabel": "1.342",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|3.0|thru|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) THRU",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI THRU"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "thru",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.103,
+   "depthLabel": "1.103",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|3.0|blind|plug": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>1.342 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.342,
+   "depthLabel": "1.342",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ },
+ "5/16-24|3.0|blind|bottoming": {
+  "prep": [
+   "4X DRILL 21/64 (Ø.328) <HOLE-DEPTH>1.103 MIN",
+   "<HOLE-SINK>Ø.360-.390 X 120°",
+   "TAP 5/16-24 STI <HOLE-DEPTH>.980 MIN FULL THREAD"
+  ],
+  "geom": {
+   "kind": "insert",
+   "T": 3,
+   "hole": "blind",
+   "P": 0.041666666666666664,
+   "D": 0.3125,
+   "drill": 0.3281,
+   "drillLabel": "21/64 (Ø.328)",
+   "depth": 1.103,
+   "depthLabel": "1.103",
+   "H": 0.98,
+   "HLabel": ".980",
+   "Ln": 0.938,
+   "LnLabel": ".938",
+   "cskMin": 0.36,
+   "cskMax": 0.39,
+   "cskLabel": "Ø.360-.390 X 120°",
+   "side": "near",
+   "tpi": 24
+  }
+ }
+}

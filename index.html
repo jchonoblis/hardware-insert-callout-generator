@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HARDWARE INSERT CALLOUT GENERATOR</title>
-<meta name="description" content="Generate ASME Y14.5-style drawing notes and to-scale cross sections for MS122/MS124 helical inserts, M45938/1 clinch nuts and M63540/1 flush-head studs.">
+<meta name="description" content="Generate ASME Y14.5-style drawing notes and to-scale cross sections for NAS1130 tangless helical inserts, M45938/1 clinch nuts and M63540/1 flush-head studs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d4f8f%22/%3E%3Cpath d=%22M8 10h16M8 16h16M8 22h10%22 stroke=%22white%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1.9.0">
+<link rel="stylesheet" href="styles.css?v=1.10.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -114,6 +114,7 @@
             <option value="current">Current mil PN, CAGE 80205</option>
             <option value="legacy">Legacy PN and CAGE</option>
           </select>
+          <p class="hint" id="pnmode-hint" hidden>Inserts use NAS1130 only; legacy MS21208 removed.</p>
         </div>
       </details>
       <button type="button" class="btn-ghost" id="reset">Reset to defaults</button>
@@ -164,7 +165,7 @@
   <section id="data" class="foot-col">
     <h2 class="foot-h">Data (CSV)</h2>
     <ul role="list" class="foot-list">
-      <li><a href="data/hardware_ms21208.csv" download>hardware_ms21208.csv</a> helical inserts, MS122xxx / MS124xxx</li>
+      <li><a href="data/hardware_nas1130.csv" download>hardware_nas1130.csv</a> helical inserts, NAS1130 tangless (MS tanged where no NAS1130 PN)</li>
       <li><a href="data/hardware_m45938_1.csv" download>hardware_m45938_1.csv</a> clinch nuts</li>
       <li><a href="data/hardware_m63540_1.csv" download>hardware_m63540_1.csv</a> flush-head studs</li>
       <li><a href="data/hardware_pem_sp.csv" download>hardware_pem_sp.csv</a> PEM SP nuts, commercial only</li>
@@ -178,12 +179,12 @@
   </section>
   <section id="about" class="foot-col">
     <h2 class="foot-h">Spec revisions</h2>
-    <p>NASM33537 (insert assembly dimensions; replaces MS33537E). MS21208B, inactive for new design. MIL-N-45938/1B, superseded by NASM45938/1. MIL-S-63540/1A, superseded by NASM63540/1. Stud length L follows the PEM flush-head datum. PEM SP nuts and FH4 studs (bulletin SS, rev 10/13/26) have no mil PN and are used only where no mil part is rated, such as A304.</p>
+    <p>NASM33537 (insert assembly dimensions; replaces MS33537E). NAS1130 (tangless helical inserts; active, reaffirmed 2022), which replace MS122xxx/MS124xxx tanged inserts; MS tanged is kept only where NAS1130 has no PN (1/2-20, 5/16-24 3D, 3/8-24 2.5D/3D). MS21208B, inactive for new design. MIL-N-45938/1B, superseded by NASM45938/1. MIL-S-63540/1A, superseded by NASM63540/1. Stud length L follows the PEM flush-head datum. PEM SP nuts and FH4 studs (bulletin SS, rev 10/13/26) have no mil PN and are used only where no mil part is rated, such as A304.</p>
     <p class="disclaimer">Drafting aid only. Verify every note against the current governing specification before release.</p>
     <p class="ver" id="ver"></p>
   </section>
 </footer>
-<script type="module" src="src/app.js?v=1.9.0"></script>
+<script type="module" src="src/app.js?v=1.10.0"></script>
 <script data-pplx-inline-edit>
 (function () {
   if (window === window.top) return;
