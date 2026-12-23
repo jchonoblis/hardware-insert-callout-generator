@@ -5,7 +5,25 @@
 // v1.7.7: nut INSTALL line prints "SHANK <code>" (word CODE removed).
 // Rule: every value printed in a note comes straight from a CSV row; nothing is computed into the note.
 
-export const APP_VERSION = "1.10.0";
+export const APP_VERSION = "1.11.0";
+
+// NASM33537 §6.1: common preparation for free-running and screw-locking inserts.
+// Join only exact pairs; never manufacture a locking PN from a free-running one.
+export function lockingRows(base, catalog) {
+  return catalog.map(part => {
+    const prep = base.find(r => r.thread === part.thread && r.length_dia_mult === part.length_dia_mult &&
+      r.in_app_scope === 'Y' && r.insert_type === 'tangless');
+    if (!prep) throw new Error('Missing STI preparation for ' + part.note_pn);
+    return { ...prep, ...part, family: 'HELICAL INSERT, SELF-LOCKING, TANGLESS, CRES',
+      replaces_ms_pn: '', commercial_alt_pn: '', commercial_brand: 'KATO',
+      commercial_pem_basis: 'KATO CoilThread tangless screw-locking, plain CRES.' };
+  });
+}
+
+export function selectedData(s, data) {
+  if (s.lock !== 'locking' || s.type === 'stud') return data;
+  return { ...data, inserts: data.lockInserts, nuts: data.lockNuts };
+}
 // v1.10.0: helical inserts switch from MS122xxx/MS124xxx tanged to NAS1130 free-running tangless CRES (CAGE 80205)
 // wherever NAS1130 has a PN (KATO cross-reference table, S-KATO-XREF-PDF). Tangless notes drop BREAK TANG and print the
 // NAS1130 PN with no UNCOATED (a base NAS1130 PN with no D/P letter is plain CRES). NAS1130 has no PN for 1/2-20 (all
@@ -202,7 +220,7 @@ export function stdSuggest(mat, ok, exact, largest = false, extra = {}) {
 export const DEFAULT_STATE = {
   type: 'insert', material: '5052-H32', thk: '0.250', hole: 'thru', tap: 'plug',
   thread: '10-32', qty: '4', len: 'auto', side: 'near', hwmat: 'auto',
-  pnmode: 'current',
+  pnmode: 'current', lock: 'locking',
 };
 
 // ---------------------------------------------------------------- compute
@@ -224,7 +242,16 @@ export function compute(state, data) {
     const list = stdThicknesses(mat), match = stdMatch(mat, T);
     out.thkStd = { match, below: match ? null : [...list].reverse().find(x => x.t < T) || null, above: match ? null : list.find(x => x.t > T) || null, count: list.length };
   }
-  if (s.type === 'insert') computeInsert(s, data, mat, T, validT, q, sideWord, out);
+  data = selectedData(s, data);
+  const locking = s.lock === 'locking' && s.type !== 'stud';
+  if (locking && !threadTypes(s.thread, data)[s.type]) {
+    out.warnings.push({ noData: true, text: 'No verified ' + (s.type === 'nut' ? 'PEM LKS nut' : 'locking NAS1130 insert') + ' for ' + s.thread + '. Select an enabled thread or change to Non-locking.',
+      actions: [{ label: 'Use non-locking', patch: { lock: 'plain', len: 'auto' } }] });
+  } else if (locking && s.len !== 'auto' && !(s.type === 'nut' ? data.nuts : data.inserts).some(r =>
+    r.thread === s.thread && r.in_app_scope === 'Y' && (r.shank_length_A || r.length_dia_mult) === s.len)) {
+    out.warnings.push({ noData: true, text: 'This locking length is unavailable for the selected thread.',
+      actions: [{ label: 'Use Auto length', patch: { len: 'auto' } }] });
+  } else if (s.type === 'insert') computeInsert(s, data, mat, T, validT, q, sideWord, out);
   else if (s.type === 'nut') computeNut(s, data, mat, T, validT, q, sideWord, out);
   else computeStud(s, data, mat, T, validT, q, sideWord, out);
 
@@ -248,7 +275,7 @@ export function compute(state, data) {
 
 function pnFor(row, s) {
   // v1.10.0: inserts have no legacy PN mode (MS21208 removed); the note always uses note_pn / note_cage.
-  if (s.type === 'insert') return { pn: row.note_pn, cage: row.note_cage };
+  if (s.type === 'insert' || row.commercial_only === 'Y') return { pn: row.note_pn, cage: row.note_cage };
   if (s.pnmode === 'legacy') return { pn: row.legacy_pn || row.note_pn, cage: row.legacy_cage || row.note_cage };
   return { pn: row.note_pn, cage: row.note_cage };
 }
@@ -329,7 +356,7 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
   // v1.10.0: NAS1130 tangless rows print the PN as listed (no UNCOATED, no BREAK TANG). Tanged MS fallback rows keep both.
   const isTanged = tanged(row);
   const suffix = isTanged ? ' UNCOATED' : '';
-  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} THREADED INSERT`, ...(isTanged ? ['BREAK TANG'] : []), `PN: ${pn}${suffix}`, `CAGE: ${cage}`, sideWord);
+  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} ${s.lock === 'locking' ? 'SELF-LOCKING ' : ''}THREADED INSERT`, ...(isTanged ? ['BREAK TANG'] : []), `PN: ${pn}${suffix}`, `CAGE: ${cage}`, sideWord);
   out.commercial = { pn: row.commercial_pem_pn, alt: row.commercial_alt_pn || null, basis: row.commercial_pem_basis, hidden: false, brand: row.commercial_brand || 'Heli-Coil' };
   out.insertType = isTanged ? 'tanged' : 'tangless';
   if (isTanged) {
@@ -350,7 +377,7 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
   out.details = [
     ['PN / CAGE', `${row.note_pn} / ${row.note_cage}`],
     ['Insert type', isTanged ? 'Tanged (MS); no NAS1130 PN for this size' : 'Tangless (NAS1130)'],
-    ...(isTanged ? [] : [['Replaces (tanged)', row.replaces_ms_pn]]),
+    ...(s.lock === 'locking' ? [['Thread action', 'Self-locking, plain CRES']] : isTanged ? [] : [['Replaces (tanged)', row.replaces_ms_pn]]),
     ['Insert nominal length Ln', `${dec(row.nominal_length_Ln)} (${num(row.length_dia_mult)}D)`],
     ['Tap minor dia (2B)', `${row.tap_minor_dia_min ? dec(row.tap_minor_dia_min) : 'n/a'} to ${dec(row.tap_minor_dia_max_2B)}`],
     ['Countersink', `${SYM.dia}${dec(row.csink_dia_min)}-${dec(row.csink_dia_max)}, ${angleText(row.csink_angle)} included angle (tolerance per title block)`],
@@ -433,6 +460,7 @@ function commercialOnlyInfo(row, fam, out) {
 }
 
 function computeNut(s, data, mat, T, validT, q, sideWord, out) {
+  const lks = s.lock === 'locking';
   const all = data.nuts.filter(r => r.thread === s.thread && r.in_app_scope === 'Y');
   if (!all.length) { out.warnings.push(insertOnlyWarning(s, data, 'nut')); return; }
   const avail = [...new Set(all.map(r => hwMatKey(r.material)))].filter(k => HW_ALLOWED.includes(k));
@@ -450,7 +478,17 @@ function computeNut(s, data, mat, T, validT, q, sideWord, out) {
     : pick.caution
       ? `${pick.auto ? 'Auto: ' : ''}${pick.key === 'pem' ? hwName('pem', 'nut') + ', commercial only' : HW_MAT_LABEL[pick.key]} (rated to ${row.max_sheet_hardness_HRB} HRB; ${s.material} ${hardnessText(mat)}): confirm sheet hardness`
       : `${HW_MAT_LABEL[pick.key]} not rated for ${s.material}`;
-  hardnessWarning(s, mat, 'm45938', pick, row.max_sheet_hardness_HRB, out, avail);
+  if (lks) {
+    const rb = num(mat?.hardness_HRB), hb = num(mat?.hardness_HB);
+    const limit = row.max_sheet_hardness_HRB + ' HRB / ' + row.max_sheet_hardness_HB + ' HB';
+    out.hwmatReason = 'PEM LKS · ' + row.material + ' · sheet ≤ ' + limit;
+    if ((!Number.isFinite(rb) && !Number.isFinite(hb)) || rb > num(row.max_sheet_hardness_HRB) || hb > num(row.max_sheet_hardness_HB)) {
+      out.warnings.push({ text: 'Sheet hardness not qualified for LKS. Verify ' + limit + ' or less, or use an insert.',
+        actions: [{ label: 'Use threaded insert', patch: { type: 'insert', len: 'auto' } }] });
+    } else if (rb === num(row.max_sheet_hardness_HRB) || hb === num(row.max_sheet_hardness_HB)) {
+      out.warnings.push({ text: 'Typical sheet hardness is at the LKS limit. Confirm actual hardness ≤ ' + limit + '.', actions: [] });
+    }
+  } else hardnessWarning(s, mat, 'm45938', pick, row.max_sheet_hardness_HRB, out, avail);
 
   if (validT && !match) {
     const minT = num(rows[0].sheet_thk_min);
@@ -460,12 +498,17 @@ function computeNut(s, data, mat, T, validT, q, sideWord, out) {
   }
   const { pn, cage } = pnFor(row, s);
   const hs = holeSize(row.hole_dia_in_sheet, row.hole_tol);
-  const dr = clinchPrep(row, data, hs, q, out);
-  out.install.push(`INSTALL ${s.thread} SHANK ${row.shank_code} SELF-CLINCHING NUT`, `PN: ${pn}`, `CAGE: ${cage}`, sideWord);
+  const dr = lks ? null : clinchPrep(row, data, hs, q, out);
+  if (lks) out.prep.push(q + SYM.dia + hs.spec + ' THRU');
+  out.install.push(`INSTALL ${s.thread} SHANK ${row.shank_code} ${lks ? 'SELF-LOCKING ' : ''}SELF-CLINCHING NUT`, `PN: ${pn}`, `CAGE: ${cage}`, sideWord);
   out.commercial = { pn: row.commercial_pem_pn, basis: row.commercial_pem_basis, hidden: false, isNotePN: row.commercial_only === 'Y' };
   const edge = row.min_edge_dist_spec || '';
   const edgeSrc = row.commercial_only === 'Y' ? 'PEM' : 'spec';
-  commercialOnlyInfo(row, 'nut', out);
+  if (lks) {
+    out.commercialOnly = true;
+    out.commercial = { pn, isNotePN: true, basis: 'PEMFLEX LKS, 3B internal thread. MD: black dry-film lubricant.' };
+    out.info.push('Use the specified finished hole. Section shows the outer envelope only, not the hex shoulder or flexing jaws.');
+  } else commercialOnlyInfo(row, 'nut', out);
   const tg = threadGeom(s.thread, data);
   out.geom = {
     kind: 'nut', T, side: s.side, P: 1 / tg.tpi, D: tg.D, tpi: tg.tpi,
@@ -478,12 +521,12 @@ function computeNut(s, data, mat, T, validT, q, sideWord, out) {
     ['Nut material', row.material],
     ['Max sheet hardness', `${row.max_sheet_hardness_HRB} HRB`],
     ['Sheet thickness range', row.commercial_only === 'Y' ? `${row.sheet_thk_min} min (PEM recommended)` : `${row.sheet_thk_min}-${row.sheet_thk_max || 'up'}`],
-    ['Hole in sheet', `${hs.text} THRU (spec ${hs.spec}; tolerance per title block)`],
-    ['Drill', dr ? `${dr.drill} (${dr.drill_dia}), ${dr.fit}` : 'no standard drill listed'],
+    ['Hole in sheet', lks ? SYM.dia + hs.spec + ' THRU' : `${hs.text} THRU (spec ${hs.spec}; tolerance per title block)`],
+    ...(lks ? [['Barrel D max', row.barrel_dia_D]] : [['Drill', dr ? `${dr.drill} (${dr.drill_dia}), ${dr.fit}` : 'no standard drill listed']]),
     ['Shank A / body C', `${dec(row.shank_length_A)} / ${dec(row.body_dia_C)}`],
     ['Head E / T', `${row.head_dia_E} / ${row.head_thk_T}`],
     ['Min edge distance', edge || (row.min_edge_dist_vendor_ref ? `illegible in spec (PEM ref ${row.min_edge_dist_vendor_ref})` : 'illegible in spec')],
-    row.commercial_only === 'Y'
+    lks ? ['PEM tolerances', 'A and C max; E nominal; T ' + row.head_tol] : row.commercial_only === 'Y'
       ? ['Install force / push-out / torque-out (PEM avg, 304 SS)', `${row.approx_install_force_lb} lb / ${row.pushout_avg_lb} lb / ${row.torqueout_avg_inlb} in-lb`]
       : ['Install force (approx) / push-out / torque-out', `${row.approx_install_force_lb} lb / ${row.pushout_min_lb} lb / ${row.torqueout_min_inlb} in-lb`],
   ];
@@ -584,11 +627,15 @@ const KEYS = Object.keys(DEFAULT_STATE);
 export function encodeState(s) {
   const p = new URLSearchParams();
   for (const k of KEYS) if (String(s[k]) !== String(DEFAULT_STATE[k])) p.set(k, String(s[k]));
+  if (p.size) p.set('lock', s.lock || DEFAULT_STATE.lock);
   return p.toString();
 }
 export function decodeState(str) {
   const p = new URLSearchParams(str.replace(/^#/, ''));
   const s = {};
   for (const k of KEYS) if (p.has(k)) s[k] = p.get(k);
+  // A populated pre-toggle link must not silently change the drawing PN.
+  if (KEYS.some(k => p.has(k)) && !p.has('lock')) s.lock = 'plain';
+  if (p.has('lock') && s.lock !== 'plain') s.lock = 'locking';
   return s;
 }

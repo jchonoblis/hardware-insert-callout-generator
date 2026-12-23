@@ -1,5 +1,11 @@
 # HARDWARE INSERT CALLOUT GENERATOR
 
+v1.11.0 defaults to **Locking** for inserts and nuts. Studs ignore the toggle. Non-locking retains the v1.10.0 behavior described below. Populated older selection hashes retain their original non-locking parts; a clean URL or Reset selects NAS1130-3L10.
+
+- Locking inserts: 32 explicit NAS1130 PNs. No tanged fallback. 5/16-24 stops at 2.5D, 3/8-24 at 2D, and 1/2-20 is disabled.
+- Locking nuts: PEM LKS-MD, 4-40 through 10-32 in the existing thread list. Use the catalog hole with explicit tolerance, not a plain nut drill. A is maximum shank length; Auto uses the longest eligible shank.
+- See [data notes](data/README.md) for source scope. Run `node tests/notes.test.mjs && node tests/locking.test.mjs`.
+
 Static web app (GitHub Pages ready) that builds ASME Y14.5-style drawing notes and a live, to-scale cross section for:
 
 - Helical threaded inserts: NAS1130 free-running tangless CRES (v1.10.0; replaces MS122xxx/MS124xxx tanged). MS tanged is kept only where NAS1130 has no PN: 1/2-20 (all lengths), 5/16-24 3D, 3/8-24 2.5D/3D

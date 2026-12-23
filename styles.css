@@ -95,7 +95,8 @@ select:disabled { color: var(--color-text-faint); background: var(--color-surfac
 .seg input:hover + span { background: var(--color-surface-offset); }
 .seg input:disabled { cursor: not-allowed; }
 .seg input:disabled + span { color: var(--color-text-faint); background: var(--color-surface-offset); cursor: not-allowed; text-decoration: line-through; }
-.seg input:checked + span { background: var(--color-primary); color: #fff; font-weight: 600; }
+.seg input:checked:not(:disabled) + span { background: var(--color-primary); color: #fff; font-weight: 600; }
+#threads input:disabled + span { text-decoration: none; }
 .seg input:focus-visible + span { outline: 2px solid var(--color-primary); outline-offset: -3px; }
 /* v1.9.0: seven thread sizes wrap into rows of four. */
 #threads { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); }
@@ -119,6 +120,7 @@ select:disabled { color: var(--color-text-faint); background: var(--color-surfac
 
 /* Note */
 .note { font-family: var(--font-mono); font-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem); line-height: 1.7; background: var(--color-surface-2); border: 1px solid var(--color-border); border-left: 3px solid var(--color-primary); border-radius: var(--radius-md); padding: var(--space-4); white-space: pre; overflow-x: auto; letter-spacing: .01em; }
+.note { white-space: pre-wrap; overflow-wrap: anywhere; }
 .note.bad { border-left-color: var(--color-warning); }
 .flag { font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-warning); background: var(--color-warning-highlight); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }

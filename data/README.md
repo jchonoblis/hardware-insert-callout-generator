@@ -1,7 +1,11 @@
-# Hardware data (v0.19, confirmed-only)
+# Hardware data (v0.20)
+
+Locking mode is a positive list, not a transformation of non-locking PNs. NAS1130 coding was checked against [archived sheet 3](https://www.scribd.com/document/743075321/NAS1130), not a controlled current copy. See [KATO Unified locking tables](https://press.biscoind.com/wp-content/uploads/2016/11/kato-cross-reference-table.pdf) for each PN and [NASM33537 §6.1](https://www.akifsan.com/kataloglar/pdf/NASM33537-AIA-TURKCOIL.pdf) for shared preparation. [PEM LN-7](https://www.pemnet.com/wp-content/uploads/sites/23/2022/06/lndata.pdf) and the eight product records in sources.csv govern LKS. All dimensions are inches.
 
 | File | Rows | Content |
 |---|---|---|
+| hardware_nas1130_locking.csv | 32 | Tangless self-locking CRES, exact thread and length join to shared STI data |
+| hardware_pem_lks.csv | 8 | PEMFLEX LKS, two shanks each for four threads |
 | hardware_nas1130.csv | 55 | Helical inserts, free running CRES: NAS1130 tangless (47 rows) and MS tanged where NAS1130 has no PN (8 rows); 4-40, 6-32, 8-32, 10-24, 10-32, 1/4-20, 1/4-28, 5/16-18 (spec record only), 5/16-24, 3/8-24, 1/2-20; 1D-3D |
 | hardware_m45938_1.csv | 64 | Clinch nuts 2-56 through 1/2-20 (all Table I dashes 1-29), incl. 1/4-28 and 5/16-24; carbon, CRES, aluminum dashes |
 | hardware_m63540_1.csv | 112 | Flush-head studs 2-56 through 5/16-18 (5/16-18 spec record only); carbon and CRES |
@@ -12,7 +16,7 @@
 | hardware_stud_stack.csv | 6 | Stud length basis per thread: NAS1149 CRES washer and MS21044C / MS17830-4C / MS17830-5C lock nut |
 | clinch_drills.csv | 16 | Standard drill for each clinch nut and stud spec hole |
 | threads.csv | 9 (8 in app) | Thread sizes offered in the app: major diameter, threads per inch, series, PEM thread code (blank for 3/8-24 and 1/2-20, which have no PEM stud) |
-| sources.csv | 46 | Source IDs referenced in each row |
+| sources.csv | 57 | Source IDs referenced in each row |
 
 Rules
 - `note_pn` / `note_cage` are what the drawing note prints (current mil PN, CAGE 80205). `legacy_pn` / `legacy_cage` are kept for reference (nuts and studs only; removed from the insert file in v0.19).

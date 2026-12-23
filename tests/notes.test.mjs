@@ -1,6 +1,8 @@
 // Golden-note tests: node tests/notes.test.mjs
 import { readFileSync } from 'node:fs';
-import { parseCSV, compute, threadList, threadTypes, pitchSwitch } from '../src/logic.js';
+import { parseCSV, compute as evaluate, threadList, threadTypes, pitchSwitch } from '../src/logic.js';
+// This legacy golden suite describes the pre-toggle hardware.
+const compute = (state, data) => evaluate({ lock: 'plain', ...state }, data);
 const rd = f => parseCSV(readFileSync(new URL('../data/' + f, import.meta.url), 'utf8'));
 const data = { inserts: rd('hardware_nas1130.csv'), nuts: [...rd('hardware_m45938_1.csv'), ...rd('hardware_pem_sp.csv')], studs: [...rd('hardware_m63540_1.csv'), ...rd('hardware_pem_fh4.csv')], materials: rd('materials.csv'), stack: rd('hardware_stud_stack.csv'), studPerf: rd('pem_fh_performance.csv'), clinchDrills: rd('clinch_drills.csv'), threads: rd('threads.csv') };
 let fail = 0;

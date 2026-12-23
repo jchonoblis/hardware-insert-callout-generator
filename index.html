@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=JetBrains+Mono:wght@400..700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231d4f8f%22/%3E%3Cpath d=%22M8 10h16M8 16h16M8 22h10%22 stroke=%22white%22 stroke-width=%222.5%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=1.10.0">
+<link rel="stylesheet" href="styles.css?v=1.11.0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,13 @@
         </div>
       </fieldset>
 
+      <fieldset class="field" id="thread-action">
+        <legend>Thread action</legend>
+        <div class="seg">
+          <label><input type="radio" name="lock" value="locking"><span>Locking</span></label>
+          <label><input type="radio" name="lock" value="plain"><span>Non-locking</span></label>
+        </div>
+      </fieldset>
       <div class="field">
         <label for="material">Substrate material</label>
         <select id="material" name="material"></select>
@@ -128,6 +135,7 @@
       <span class="tags"><span class="flag info-flag" id="conly" hidden>Commercial PN, no mil equivalent</span><span class="flag" id="flag" hidden>Non-compliant selection</span></span>
     </div>
     <pre class="note" id="note" aria-live="polite"></pre>
+    <p class="hint" data-cad hidden>CAD codes: &lt;HOLE-SINK&gt; = countersink, &lt;HOLE-DEPTH&gt; = depth. Copy preserves the original lines.</p>
     <div class="copy-row">
       <button type="button" class="btn" id="copy">Copy note</button>
       <button type="button" class="btn-ghost" id="copy-prep">Copy hole prep only</button>
@@ -165,26 +173,29 @@
   <section id="data" class="foot-col">
     <h2 class="foot-h">Data (CSV)</h2>
     <ul role="list" class="foot-list">
-      <li><a href="data/hardware_nas1130.csv" download>hardware_nas1130.csv</a> helical inserts, NAS1130 tangless (MS tanged where no NAS1130 PN)</li>
+      <li><a href="data/hardware_nas1130_locking.csv" download>hardware_nas1130_locking.csv</a> locking tangless inserts</li>
+      <li><a href="data/hardware_pem_lks.csv" download>hardware_pem_lks.csv</a> PEMFLEX locking nuts</li>
+      <li><a href="data/hardware_nas1130.csv" download>hardware_nas1130.csv</a> non-locking inserts and shared STI preparation</li>
       <li><a href="data/hardware_m45938_1.csv" download>hardware_m45938_1.csv</a> clinch nuts</li>
       <li><a href="data/hardware_m63540_1.csv" download>hardware_m63540_1.csv</a> flush-head studs</li>
       <li><a href="data/hardware_pem_sp.csv" download>hardware_pem_sp.csv</a> PEM SP nuts, commercial only</li>
       <li><a href="data/hardware_pem_fh4.csv" download>hardware_pem_fh4.csv</a> PEM FH4 studs, commercial only</li>
       <li><a href="data/pem_fh_performance.csv" download>pem_fh_performance.csv</a> PEM FH/FHS stud push-out, torque-out and pull-thru averages</li>
       <li><a href="data/hardware_stud_stack.csv" download>hardware_stud_stack.csv</a> stud length basis: NAS1149 CRES washer and MS21044C / MS17830-4C / MS17830-5C lock nut</li>
-      <li><a href="data/clinch_drills.csv" download>clinch_drills.csv</a> standard drill for each clinch nut and stud hole</li>
+      <li><a href="data/clinch_drills.csv" download>clinch_drills.csv</a> drills for non-locking nuts and studs</li>
       <li><a href="data/threads.csv" download>threads.csv</a> thread sizes offered in the app (5/16-24, 3/8-24 and 1/2-20 have inserts and clinch nuts, no studs; 5/16-18 is not offered), major diameter, threads per inch and PEM thread code</li>
       <li><a href="data/materials.csv" download>materials.csv</a> and <a href="data/sources.csv" download>sources.csv</a></li>
     </ul>
   </section>
   <section id="about" class="foot-col">
     <h2 class="foot-h">Spec revisions</h2>
+    <p>Locking: NAS1130 sheet 3 (archived copy), KATO Unified locking tables and PEMFLEX LKS (PEM LN-7). Verify the controlled NAS1130 revision before drawing release. Tanged fallbacks apply only to Non-locking.</p>
     <p>NASM33537 (insert assembly dimensions; replaces MS33537E). NAS1130 (tangless helical inserts; active, reaffirmed 2022), which replace MS122xxx/MS124xxx tanged inserts; MS tanged is kept only where NAS1130 has no PN (1/2-20, 5/16-24 3D, 3/8-24 2.5D/3D). MS21208B, inactive for new design. MIL-N-45938/1B, superseded by NASM45938/1. MIL-S-63540/1A, superseded by NASM63540/1. Stud length L follows the PEM flush-head datum. PEM SP nuts and FH4 studs (bulletin SS, rev 10/13/26) have no mil PN and are used only where no mil part is rated, such as A304.</p>
     <p class="disclaimer">Drafting aid only. Verify every note against the current governing specification before release.</p>
     <p class="ver" id="ver"></p>
   </section>
 </footer>
-<script type="module" src="src/app.js?v=1.10.0"></script>
+<script type="module" src="src/app.js?v=1.11.0"></script>
 <script data-pplx-inline-edit>
 (function () {
   if (window === window.top) return;
