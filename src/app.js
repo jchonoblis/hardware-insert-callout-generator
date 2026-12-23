@@ -1,4 +1,4 @@
-import { APP_VERSION, threadList, threadTypes, pitchSwitch, materialList, HW_MAT_LABEL, DEFAULT_STATE, parseCSV, compute, encodeState, decodeState, stdThicknesses, stdName, dec } from './logic.js?v=1.9.0';
+import { APP_VERSION, lockingRows, selectedData, threadList, threadTypes, pitchSwitch, materialList, HW_MAT_LABEL, DEFAULT_STATE, parseCSV, compute, encodeState, decodeState, stdThicknesses, stdName, dec } from './logic.js?v=1.11.0';
 import { drawSection, VB_W } from './drawing.js?v=1.9.0';
 
 const $ = id => document.getElementById(id);
@@ -18,7 +18,8 @@ async function init() {
   try {
     const [inserts, nuts, studs, spNuts, fh4Studs, materials, src, stack, studPerf, clinchDrills, threads] = await Promise.all(['hardware_nas1130.csv', 'hardware_m45938_1.csv', 'hardware_m63540_1.csv', 'hardware_pem_sp.csv', 'hardware_pem_fh4.csv', 'materials.csv', 'sources.csv', 'hardware_stud_stack.csv', 'pem_fh_performance.csv', 'clinch_drills.csv', 'threads.csv'].map(loadCSV));
     // Commercial-only PEM rows (no mil PN) join the same pools; auto-select uses them only when no mil part is rated.
-    data = { inserts, nuts: [...nuts, ...spNuts], studs: [...studs, ...fh4Studs], materials, stack, studPerf, clinchDrills, threads };
+    const [catalog, lockNuts] = await Promise.all(['hardware_nas1130_locking.csv', 'hardware_pem_lks.csv'].map(loadCSV));
+    data = { inserts, lockInserts: lockingRows(inserts, catalog), lockNuts, nuts: [...nuts, ...spNuts], studs: [...studs, ...fh4Studs], materials, stack, studPerf, clinchDrills, threads };
     for (const r of src) sources[r.id] = r;
   } catch (e) {
     $('note').textContent = 'Could not load the spec data files. ' + e.message;
@@ -56,7 +57,7 @@ function onInput(e) {
   const prevType = state.type, prevThread = state.thread, prevMat = state.hwmat;
   state[t.name] = v;
   // Length choices depend on type, thread and hardware material, so reset to Auto when those change.
-  if (state.type !== prevType || state.thread !== prevThread || state.hwmat !== prevMat) state.len = 'auto';
+  if (state.type !== prevType || state.thread !== prevThread || state.hwmat !== prevMat || t.name === 'lock') state.len = 'auto';
   // A notice from a pitch switch stays until the next change the user makes.
   notice = '';
   if (state.type !== prevType && applyPitch(true)) writeForm();
@@ -90,16 +91,19 @@ function setVisibility() {
     el.hidden = !(f === t || (f === 'clinch' && t !== 'insert') || (f === 'insert-blind' && t === 'insert' && state.hole === 'blind'));
   });
   $('len-label').textContent = LEN_LABEL[t];
-  // v1.10.0: inserts are NAS1130 only (legacy MS21208 PN mode removed), so the legacy option is disabled for inserts.
+  const lks = t === 'nut' && state.lock === 'locking';
+  $('thread-action').hidden = t === 'stud';
+  $('hwmat').closest('.field').hidden = t === 'insert' || lks;
+  $('pnmode').closest('details').hidden = lks || t === 'insert';
   $('pnmode').querySelector('option[value="legacy"]').disabled = t === 'insert';
   $('pnmode-hint').hidden = t !== 'insert';
   // v1.9.0: threads with no in-scope rows for the selected type (5/16-24, 3/8-24 and 1/2-20 for studs) are disabled.
-  // The current thread stays enabled so its warning and one-click fixes still show.
+  const active = selectedData(state, data);
   const off = [];
   $('threads').querySelectorAll('input').forEach(i => {
-    const ok = threadTypes(i.value, data)[t];
+    const ok = threadTypes(i.value, active)[t];
     if (!ok) off.push(i.value);
-    i.disabled = !ok && i.value !== state.thread;
+    i.disabled = !ok;
     i.closest('label').title = ok ? '' : `No ${t === 'insert' ? 'threaded' : 'clinch'} ${t} in this app for this thread`;
   });
   const list = off.length > 1 ? `${off.slice(0, -1).join(', ')} and ${off[off.length - 1]}` : off[0];
@@ -321,6 +325,7 @@ function update(pushHash = true) {
   // note
   const note = $('note');
   note.textContent = o.noteText;
+  document.querySelector('[data-cad]').hidden = !o.noteText.includes('<HOLE-');
   note.classList.toggle('bad', o.nonCompliant);
   $('flag').hidden = !o.nonCompliant;
   $('conly').hidden = !o.commercialOnly;
@@ -358,12 +363,14 @@ function update(pushHash = true) {
   // Material hardness sources, minus the other hardware family's spec.
   const skip = o.commercialOnly ? ['S-45938', 'S-63540'] : { insert: ['S-45938', 'S-63540', 'S-PEMSS'], nut: ['S-63540', 'S-PEMSS'], stud: ['S-45938', 'S-PEMSS'] }[state.type];
   const stackSrc = state.type === 'stud' ? ((data.stack.find(r => r.thread === state.thread)?.sources || '').match(/S-[A-Z0-9-]+/g) || []) : [];
-  const drillSrc = state.type !== 'insert' && o.row ? ['S-DRILL'] : [];
+  const drillSrc = state.type !== 'insert' && o.row && !o.row.barrel_dia_D ? ['S-DRILL'] : [];
   const ids = [...new Set([...((o.row?.sources || '').match(/S-[A-Z0-9-]+/g) || []), ...stackSrc, ...drillSrc, ...matSrc.filter(id => !skip.includes(id)), o.commercialOnly ? 'S-PEMCAGE' : { insert: o.insertType === 'tangless' ? 'S-NAS-CAGE' : 'S-CAGE-INS', nut: 'S-CAGE-NUT', stud: 'S-CAGE-STUD' }[state.type]])];
   $('sources').innerHTML = ids.map(id => sources[id] ? `<li><a href="${esc(sources[id].url)}" target="_blank" rel="noopener">${esc(sources[id].document)}</a></li>` : '').join('') +
     (o.row?.verification ? `<li class="ver">Verification: ${esc(o.row.verification)}</li>` : '');
   // graphic
-  const title = `${state.type} ${state.thread} in ${state.material}, ${state.thk} in, ${state.side} side`;
+  for (const id of ['copy', 'copy-prep', 'dl-svg', 'dl-png']) $(id).disabled = !o.row;
+  $('conly').textContent = o.row?.barrel_dia_D ? 'PEM LKS · Commercial PN' : 'Commercial PN, no mil equivalent';
+  const title = `${o.row?.note_pn || ''} ${state.type} ${state.thread} in ${state.material}, ${state.thk} in, ${state.side} side`;
   const noData = !o.geom && o.warnings.some(w => w.noData);
   const { svg, s } = drawSection(o.geom, { title, empty: noData ? `No ${state.type} data for ${state.thread}.` : '' });
   const g = $('gfx');
