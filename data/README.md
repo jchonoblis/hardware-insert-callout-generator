@@ -16,7 +16,7 @@ Locking mode is a positive list, not a transformation of non-locking PNs. NAS113
 | hardware_stud_stack.csv | 6 | Stud length basis per thread: NAS1149 CRES washer and MS21044C / MS17830-4C / MS17830-5C lock nut |
 | clinch_drills.csv | 16 | Standard drill for each clinch nut and stud spec hole |
 | threads.csv | 9 (8 in app) | Thread sizes offered in the app: major diameter, threads per inch, series, PEM thread code (blank for 3/8-24 and 1/2-20, which have no PEM stud) |
-| sources.csv | 56 | Source IDs referenced in each row |
+| sources.csv | 57 | Source IDs referenced in each row |
 
 Rules
 - `note_pn` / `note_cage` are what the drawing note prints (current mil PN, CAGE 80205). `legacy_pn` / `legacy_cage` are kept for reference (nuts and studs only; removed from the insert file in v0.19).
