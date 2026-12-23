@@ -26,7 +26,7 @@ for (const [thread, code, count] of [['4-40','04',5],['6-32','06',5],['8-32','08
       const o = run(s);
       assert.equal(o.row.note_pn, 'NAS1130-' + code + 'L' + Number(len)*10);
       assert.equal(o.prepText, run({...s,lock:'plain'}).prepText);
-      assert.match(o.noteText,/SELF-LOCKING THREADED INSERT/);
+      assert.match(o.noteText,/ LOCKING THREADED INSERT\n/);
       assert.doesNotMatch(o.noteText,/BREAK TANG|UNCOATED/);
       assert.match(o.commercial.pn,/^2TL/);
       assert.equal(o.commercial.alt,null);
@@ -41,6 +41,7 @@ for (const [thread,code,hole] of [['4-40','440','.187'],['6-32','632','.219'],['
     const o = run({...nut,thk});
     assert.equal(o.nonCompliant,false);
     assert.equal(o.row.note_pn,'LKS-'+code+'-'+n+'MD');
+    assert.match(o.noteText,/ LOCKING SELF-CLINCHING NUT\n/);
     assert.equal(o.prep[0],'4X Ø'+hole+' +.003/-.000 THRU');
     assert.ok(o.noteText.includes('CAGE: 46384'));
     assert.equal(o.geom.hole, Number(hole));

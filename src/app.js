@@ -1,4 +1,4 @@
-import { APP_VERSION, lockingRows, selectedData, threadList, threadTypes, pitchSwitch, materialList, HW_MAT_LABEL, DEFAULT_STATE, parseCSV, compute, encodeState, decodeState, stdThicknesses, stdName, dec } from './logic.js?v=1.11.0';
+import { APP_VERSION, lockingRows, selectedData, threadList, threadTypes, pitchSwitch, materialList, HW_MAT_LABEL, DEFAULT_STATE, parseCSV, compute, encodeState, decodeState, stdThicknesses, stdName, dec } from './logic.js?v=1.11.1';
 import { drawSection, VB_W } from './drawing.js?v=1.9.0';
 
 const $ = id => document.getElementById(id);

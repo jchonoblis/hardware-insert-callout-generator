@@ -5,7 +5,7 @@
 // v1.7.7: nut INSTALL line prints "SHANK <code>" (word CODE removed).
 // Rule: every value printed in a note comes straight from a CSV row; nothing is computed into the note.
 
-export const APP_VERSION = "1.11.0";
+export const APP_VERSION = "1.11.1";
 
 // NASM33537 §6.1: common preparation for free-running and screw-locking inserts.
 // Join only exact pairs; never manufacture a locking PN from a free-running one.
@@ -356,7 +356,7 @@ function computeInsert(s, data, mat, T, validT, q, sideWord, out) {
   // v1.10.0: NAS1130 tangless rows print the PN as listed (no UNCOATED, no BREAK TANG). Tanged MS fallback rows keep both.
   const isTanged = tanged(row);
   const suffix = isTanged ? ' UNCOATED' : '';
-  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} ${s.lock === 'locking' ? 'SELF-LOCKING ' : ''}THREADED INSERT`, ...(isTanged ? ['BREAK TANG'] : []), `PN: ${pn}${suffix}`, `CAGE: ${cage}`, sideWord);
+  out.install.push(`INSTALL ${s.thread} X ${dec(row.nominal_length_Ln)} ${s.lock === 'locking' ? 'LOCKING ' : ''}THREADED INSERT`, ...(isTanged ? ['BREAK TANG'] : []), `PN: ${pn}${suffix}`, `CAGE: ${cage}`, sideWord);
   out.commercial = { pn: row.commercial_pem_pn, alt: row.commercial_alt_pn || null, basis: row.commercial_pem_basis, hidden: false, brand: row.commercial_brand || 'Heli-Coil' };
   out.insertType = isTanged ? 'tanged' : 'tangless';
   if (isTanged) {
@@ -500,7 +500,7 @@ function computeNut(s, data, mat, T, validT, q, sideWord, out) {
   const hs = holeSize(row.hole_dia_in_sheet, row.hole_tol);
   const dr = lks ? null : clinchPrep(row, data, hs, q, out);
   if (lks) out.prep.push(q + SYM.dia + hs.spec + ' THRU');
-  out.install.push(`INSTALL ${s.thread} SHANK ${row.shank_code} ${lks ? 'SELF-LOCKING ' : ''}SELF-CLINCHING NUT`, `PN: ${pn}`, `CAGE: ${cage}`, sideWord);
+  out.install.push(`INSTALL ${s.thread} SHANK ${row.shank_code} ${lks ? 'LOCKING ' : ''}SELF-CLINCHING NUT`, `PN: ${pn}`, `CAGE: ${cage}`, sideWord);
   out.commercial = { pn: row.commercial_pem_pn, basis: row.commercial_pem_basis, hidden: false, isNotePN: row.commercial_only === 'Y' };
   const edge = row.min_edge_dist_spec || '';
   const edgeSrc = row.commercial_only === 'Y' ? 'PEM' : 'spec';
